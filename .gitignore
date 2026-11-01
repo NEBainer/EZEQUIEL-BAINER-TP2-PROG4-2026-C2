@@ -1,0 +1,8 @@
+# Secretos (cada proyecto tiene su .env; se sube solo .env.example)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencias y builds
+**/node_modules/
+**/dist/
