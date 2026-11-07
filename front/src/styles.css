@@ -1,1 +1,137 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Estilos globales de Fichín.
+ * Los tokens (variables CSS) se definen una sola vez acá y los usan todos los componentes:
+ * para cambiar un color en toda la app alcanza con cambiarlo en este archivo.
+ */
+
+/* ---------- Tokens: modo claro (consola gris de los 90) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Colores */
+  --color-fondo: #d9d6ce;
+  --color-superficie: #f4f3ef;
+  --color-texto: #1c1c1c;
+  --color-texto-suave: #4a4a48;
+  --color-borde: #77746c;
+  --color-accion: #1d3fa6;
+  --color-sobre-accion: #ffffff;
+  --color-marca: #a01c1c;
+  --color-sobre-marca: #ffffff;
+  --color-destacar: #f2c14e;
+  --color-sobre-destacar: #1c1c1c;
+  --color-error: #8a1414;
+
+  /* Tipografía */
+  --fuente-pixel: 'Silkscreen', monospace;
+  --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --texto-chico: 0.8125rem;   /* 13 px */
+  --texto-base: 1rem;         /* 16 px */
+  --texto-grande: 1.25rem;    /* 20 px */
+  --texto-titulo: 1.5625rem;  /* 25 px */
+  --texto-logo: 1.9375rem;    /* 31 px */
+  --interlineado: 1.6;
+
+  /* Espaciados */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+
+  /* Formas */
+  --borde-grosor: 2px;
+  --radio: 3px;
+  --corte-cartucho: 10px;     /* esquinas superiores cortadas de cada publicación */
+  --ancho-contenido: 40rem;   /* ~640 px: columna de lectura del feed */
+}
+
+/* ---------- Tokens: modo oscuro (carcasa oscura) ---------- */
+/* Se activa según la preferencia del sistema; [data-tema] queda listo para un botón manual */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+    --color-fondo: #232226;
+    --color-superficie: #302f34;
+    --color-texto: #eceae4;
+    --color-texto-suave: #b5b2aa;
+    --color-borde: #8e8c93;
+    --color-accion: #8fa8ff;
+    --color-sobre-accion: #232226;
+    --color-marca: #ff6b6b;
+    --color-sobre-marca: #232226;
+    --color-error: #ff9a90;
+  }
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --color-fondo: #232226;
+  --color-superficie: #302f34;
+  --color-texto: #eceae4;
+  --color-texto-suave: #b5b2aa;
+  --color-borde: #8e8c93;
+  --color-accion: #8fa8ff;
+  --color-sobre-accion: #232226;
+  --color-marca: #ff6b6b;
+  --color-sobre-marca: #232226;
+  --color-error: #ff9a90;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: var(--interlineado);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--espacio-4);
+}
+
+a {
+  color: var(--color-accion);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Los controles de formulario heredan la tipografía de la app */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-accion);
+  outline-offset: 2px;
+}
+
+/* Respeta a quien pidió menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
