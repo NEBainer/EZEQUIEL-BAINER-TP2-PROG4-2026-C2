@@ -1,0 +1,67 @@
+/* Celular: el modal sale desde abajo, como una hoja, con los botones cerca del pulgar */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.caja {
+  width: 100%;
+  padding: var(--espacio-6) var(--espacio-4) calc(var(--espacio-6) + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--color-marca);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+h2 {
+  font-size: var(--texto-titulo);
+}
+
+.cuerpo {
+  margin-bottom: var(--espacio-6);
+}
+
+/* Botones apilados y a todo el ancho; el principal queda abajo, más cerca del pulgar */
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+/* Compu: caja centrada, con ancho máximo y los botones a la derecha */
+@media (min-width: 768px) {
+  .fondo {
+    align-items: center;
+    justify-content: center;
+    padding: var(--espacio-4);
+  }
+
+  .caja {
+    max-width: 28rem;
+    padding: var(--espacio-6);
+    border: var(--borde-grosor) solid var(--color-borde);
+    border-top: 4px solid var(--color-marca);
+    border-radius: var(--radio);
+  }
+
+  .acciones {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+/* Aparece con un fundido corto; se desactiva si el sistema pide menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .fondo {
+    animation: aparecer 150ms ease-out;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

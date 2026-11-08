@@ -1,20 +1,22 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth';
 import { contrasenasCoinciden } from '../../../validadores/contrasenas-coinciden';
+import { Modal } from '../../../components/modal/modal';
 
 const TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024; // 2 MB, el mismo límite que el back
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Modal],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',
 })
 export class Registro {
   private auth = inject(Auth);
+  private router = inject(Router);
 
   // Mismas reglas que CrearUsuarioDto en el back
   formulario = new FormGroup(
@@ -70,6 +72,16 @@ export class Registro {
     } else if (archivo && archivo.size > TAMANO_MAXIMO_IMAGEN) {
       control.setErrors({ muyGrande: true });
     }
+  }
+
+  irAlLogin() {
+    this.router.navigate(['/auth/login']);
+  }
+
+  // Si cierra el modal sin ir al login, el formulario queda limpio para no reenviar los mismos datos
+  cerrarModal() {
+    this.cuentaCreada.set(false);
+    this.formulario.reset();
   }
 
   enviar() {

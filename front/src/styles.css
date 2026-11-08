@@ -251,3 +251,10 @@ select {
   padding: var(--espacio-2);
   cursor: pointer;
 }
+
+/* Botón secundario (cancelar, volver): pesa menos que la acción principal */
+.boton-secundario {
+  border-color: var(--color-borde);
+  background-color: transparent;
+  color: var(--color-texto);
+}

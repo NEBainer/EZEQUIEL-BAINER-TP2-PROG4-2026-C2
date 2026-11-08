@@ -1,0 +1,27 @@
+<!-- Fondo oscuro: un clic afuera de la caja cuenta como cancelar -->
+<div class="fondo" (click)="cancelar.emit()">
+  <!-- stopPropagation: un clic adentro de la caja no llega al fondo -->
+  <section
+    class="caja"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    (click)="$event.stopPropagation()"
+  >
+    <h2 id="modal-titulo">{{ titulo() }}</h2>
+
+    <!-- Hueco: acá va el contenido que pone quien usa el modal -->
+    <div class="cuerpo">
+      <ng-content />
+    </div>
+
+    <div class="acciones">
+      @if (textoCancelar()) {
+        <button class="boton boton-secundario" type="button" (click)="cancelar.emit()">
+          {{ textoCancelar() }}
+        </button>
+      }
+      <button class="boton" type="button" (click)="confirmar.emit()">{{ textoConfirmar() }}</button>
+    </div>
+  </section>
+</div>
