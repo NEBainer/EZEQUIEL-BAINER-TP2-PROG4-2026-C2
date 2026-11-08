@@ -16,5 +16,7 @@ import { Usuario, UsuarioSchema } from './entities/usuario.entity.js';
   ],
   controllers: [UsuariosController],
   providers: [UsuariosService],
+  // Se comparte para que auth pueda crear y buscar usuarios
+  exports: [UsuariosService],
 })
 export class UsuariosModule {}
