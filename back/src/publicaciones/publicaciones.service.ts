@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
@@ -60,10 +60,7 @@ export class PublicacionesService {
 
   // Baja lógica: solo el autor o un administrador pueden eliminarla
   async eliminar(id: string, usuario: PayloadToken) {
-    const publicacion = await this.publicacionModel.findOne({ _id: id, activa: true });
-    if (!publicacion) {
-      throw new NotFoundException('La publicación no existe');
-    }
+    const publicacion = await this.buscarActiva(id);
 
     const esAutor = publicacion.autor.toString() === usuario.id;
     const esAdministrador = usuario.perfil === 'administrador';
@@ -75,5 +72,46 @@ export class PublicacionesService {
     publicacion.activa = false;
     await publicacion.save();
     return { mensaje: 'Publicación eliminada' };
+  }
+
+  // likes y cantidadLikes se actualizan siempre juntos, solo en estos dos métodos (D-10)
+  async darLike(id: string, usuarioId: string) {
+    const publicacion = await this.buscarActiva(id);
+
+    if (this.yaDioLike(publicacion.likes, usuarioId)) {
+      throw new BadRequestException('Ya le diste me gusta a esta publicación');
+    }
+
+    publicacion.likes.push(new Types.ObjectId(usuarioId));
+    publicacion.cantidadLikes += 1;
+    await publicacion.save();
+    return { cantidadLikes: publicacion.cantidadLikes };
+  }
+
+  async quitarLike(id: string, usuarioId: string) {
+    const publicacion = await this.buscarActiva(id);
+
+    if (!this.yaDioLike(publicacion.likes, usuarioId)) {
+      throw new BadRequestException('No le habías dado me gusta a esta publicación');
+    }
+
+    publicacion.likes = publicacion.likes.filter((like) => like.toString() !== usuarioId);
+    publicacion.cantidadLikes -= 1;
+    await publicacion.save();
+    return { cantidadLikes: publicacion.cantidadLikes };
+  }
+
+  // Para quien la pide, una publicación dada de baja no existe
+  private async buscarActiva(id: string) {
+    const publicacion = await this.publicacionModel.findOne({ _id: id, activa: true });
+    if (!publicacion) {
+      throw new NotFoundException('La publicación no existe');
+    }
+    return publicacion;
+  }
+
+  // Los ids son objetos: se comparan como texto
+  private yaDioLike(likes: Types.ObjectId[], usuarioId: string) {
+    return likes.some((like) => like.toString() === usuarioId);
   }
 }

@@ -52,4 +52,14 @@ export class PublicacionesController {
   eliminar(@Param() params: IdPublicacionDto, @Req() req: RequestConUsuario) {
     return this.publicacionesService.eliminar(params.id, req.usuario);
   }
+
+  @Post(':id/likes')
+  darLike(@Param() params: IdPublicacionDto, @Req() req: RequestConUsuario) {
+    return this.publicacionesService.darLike(params.id, req.usuario.id);
+  }
+
+  @Delete(':id/likes')
+  quitarLike(@Param() params: IdPublicacionDto, @Req() req: RequestConUsuario) {
+    return this.publicacionesService.quitarLike(params.id, req.usuario.id);
+  }
 }
