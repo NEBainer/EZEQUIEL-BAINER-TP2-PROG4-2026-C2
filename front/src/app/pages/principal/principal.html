@@ -1,0 +1,21 @@
+<div class="principal">
+  <nav class="barra" aria-label="Navegación principal">
+    <a class="logo" routerLink="/publicaciones">Fichín</a>
+    <ul>
+      <li>
+        <a routerLink="/publicaciones" routerLinkActive="activo" ariaCurrentWhenActive="page">
+          Publicaciones
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mi-perfil" routerLinkActive="activo" ariaCurrentWhenActive="page">
+          Mi perfil
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="contenido">
+    <router-outlet />
+  </main>
+</div>

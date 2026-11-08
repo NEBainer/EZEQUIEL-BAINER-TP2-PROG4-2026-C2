@@ -1,0 +1,102 @@
+/* Celular primero: barra fija abajo, cerca del pulgar */
+.barra {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  background-color: var(--color-superficie);
+  border-top: var(--borde-grosor) solid var(--color-borde);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* En el celular el logo no entra en la barra de abajo */
+.logo {
+  display: none;
+}
+
+.barra ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra li {
+  flex: 1;
+}
+
+.barra ul a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem; /* área tocable cómoda (mínimo 44 px) */
+  padding: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.barra ul a:hover {
+  color: var(--color-texto);
+}
+
+/* Sección actual: color de acción y una franja que la marca */
+.barra ul a.activo {
+  color: var(--color-accion);
+  box-shadow: inset 0 3px 0 var(--color-accion);
+}
+
+/* El contenido deja libre abajo el alto de la barra para que no quede tapado */
+.contenido {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: var(--espacio-6) var(--espacio-4) calc(3.5rem + var(--espacio-6) + env(safe-area-inset-bottom));
+}
+
+/* Compu: la misma navegación pasa a una barra lateral a la izquierda */
+@media (min-width: 768px) {
+  .principal {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    min-height: 100dvh;
+  }
+
+  .barra {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: var(--espacio-6) var(--espacio-4);
+    border-top: none;
+    border-right: var(--borde-grosor) solid var(--color-borde);
+  }
+
+  .logo {
+    display: block;
+    margin-bottom: var(--espacio-6);
+    color: var(--color-marca);
+    font-family: var(--fuente-pixel);
+    font-size: var(--texto-logo);
+    text-decoration: none;
+  }
+
+  .barra ul {
+    flex-direction: column;
+    gap: var(--espacio-1);
+  }
+
+  .barra ul a {
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding: var(--espacio-2) var(--espacio-3);
+    border-radius: var(--radio);
+  }
+
+  .barra ul a.activo {
+    box-shadow: inset 3px 0 0 var(--color-accion);
+    background-color: var(--color-fondo);
+  }
+
+  .contenido {
+    width: 100%;
+    padding: var(--espacio-8) var(--espacio-6);
+  }
+}

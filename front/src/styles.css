@@ -135,3 +135,39 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Piezas compartidas ---------- */
+/* Marco de las pantallas sin barra (login, registro, página no encontrada) */
+.pantalla-auth {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--espacio-8) var(--espacio-4);
+}
+
+.pantalla-auth .logo {
+  margin: 0 0 var(--espacio-6);
+  color: var(--color-marca);
+  font-family: var(--fuente-pixel);
+  font-size: var(--texto-logo);
+  text-align: center;
+}
+
+/* Botón de acción principal */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--espacio-2) var(--espacio-6);
+  border: var(--borde-grosor) solid transparent;
+  border-radius: var(--radio);
+  background-color: var(--color-accion);
+  color: var(--color-sobre-accion);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  filter: brightness(1.1);
+}
