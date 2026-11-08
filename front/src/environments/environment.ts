@@ -1,4 +1,4 @@
-// Se usa con `ng build` (deploy). Reemplazar por la URL del back en Render al deployarlo
+// Se usa con `ng build` (deploy): apunta al back deployado en Render
 export const environment = {
-  apiUrl: 'http://localhost:3000',
+  apiUrl: 'https://ezequiel-bainer-tp2-prog4-2026-c2-back.onrender.com',
 };
