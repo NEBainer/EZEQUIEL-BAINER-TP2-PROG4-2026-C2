@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
 import { Publicacion } from './entities/publicacion.entity.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
+import type { PayloadToken } from '../auth/token.guard.js';
 
 @Injectable()
 export class PublicacionesService {
@@ -57,7 +58,22 @@ export class PublicacionesService {
     return `This action returns a #${id} publicacion`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} publicacion`;
+  // Baja lógica: solo el autor o un administrador pueden eliminarla
+  async eliminar(id: string, usuario: PayloadToken) {
+    const publicacion = await this.publicacionModel.findOne({ _id: id, activa: true });
+    if (!publicacion) {
+      throw new NotFoundException('La publicación no existe');
+    }
+
+    const esAutor = publicacion.autor.toString() === usuario.id;
+    const esAdministrador = usuario.perfil === 'administrador';
+    if (!esAutor && !esAdministrador) {
+      // 403 y no 401: sabemos quién es, pero no tiene permiso
+      throw new ForbiddenException('No podés eliminar una publicación de otra persona');
+    }
+
+    publicacion.activa = false;
+    await publicacion.save();
+    return { mensaje: 'Publicación eliminada' };
   }
 }

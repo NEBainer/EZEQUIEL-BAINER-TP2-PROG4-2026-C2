@@ -15,6 +15,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { PublicacionesService } from './publicaciones.service.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
+import { IdPublicacionDto } from './dto/id-publicacion.dto.js';
 import { TokenGuard } from '../auth/token.guard.js';
 import type { RequestConUsuario } from '../auth/token.guard.js';
 
@@ -48,7 +49,7 @@ export class PublicacionesController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.publicacionesService.remove(+id);
+  eliminar(@Param() params: IdPublicacionDto, @Req() req: RequestConUsuario) {
+    return this.publicacionesService.eliminar(params.id, req.usuario);
   }
 }
