@@ -1,10 +1,13 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { HydratedDocument, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { Usuario } from './entities/usuario.entity.js';
+
+// Un usuario tal como lo devuelve Mongoose (con _id y métodos como toObject)
+type UsuarioDocumento = HydratedDocument<Usuario>;
 
 @Injectable()
 export class UsuariosService {
@@ -33,9 +36,22 @@ export class UsuariosService {
       imagenPerfil: urlImagen,
     });
     const usuarioGuardado = await usuario.save();
+    return this.quitarContrasena(usuarioGuardado);
+  }
 
-    // Se responde sin la contraseña, aunque esté hasheada
-    const { contrasena, ...usuarioSinContrasena } = usuarioGuardado.toObject();
+  // Para el login: busca primero por correo y, si no encuentra, por nombre de usuario.
+  // Devuelve el documento completo (con el hash) porque el login lo necesita para comparar.
+  async buscarPorCorreoOUsuario(correoOUsuario: string) {
+    const porCorreo = await this.usuarioModel.findOne({ correo: correoOUsuario });
+    if (porCorreo) {
+      return porCorreo;
+    }
+    return this.usuarioModel.findOne({ nombreUsuario: correoOUsuario });
+  }
+
+  // Toda respuesta con datos de un usuario pasa por acá: nunca se devuelve la contraseña, aunque esté hasheada
+  quitarContrasena(usuario: UsuarioDocumento) {
+    const { contrasena, ...usuarioSinContrasena } = usuario.toObject();
     return usuarioSinContrasena;
   }
 

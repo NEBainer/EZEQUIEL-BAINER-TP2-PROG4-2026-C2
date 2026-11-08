@@ -1,6 +1,8 @@
 import {
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   Post,
   UploadedFile,
   UseInterceptors,
@@ -8,6 +10,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service.js';
 import { CrearUsuarioDto } from '../usuarios/dto/crear-usuario.dto.js';
+import { IniciarSesionDto } from './dto/iniciar-sesion.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -23,5 +26,12 @@ export class AuthController {
     @UploadedFile() archivo?: Express.Multer.File,
   ) {
     return this.authService.registro(datos, archivo);
+  }
+
+  // El login no crea nada: responde 200 (Nest pone 201 por defecto en los POST)
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  login(@Body() datos: IniciarSesionDto) {
+    return this.authService.login(datos);
   }
 }
