@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  // Por ahora la app arranca en el login (en el sprint 2 pasa a la pantalla "cargando")
+  // Por ahora la app arranca en el login (más adelante pasa a la pantalla "cargando")
   { path: '', pathMatch: 'full', redirectTo: 'auth/login' },
   {
     path: 'auth',
