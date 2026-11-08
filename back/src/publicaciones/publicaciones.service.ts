@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
+import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
 import { Publicacion } from './entities/publicacion.entity.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
 
@@ -28,8 +29,28 @@ export class PublicacionesService {
     return publicacion.save();
   }
 
-  findAll() {
-    return `This action returns all publicaciones`;
+  async listar(filtros: ListarPublicacionesDto) {
+    // Las dadas de baja nunca salen de la base; el autor solo se filtra si vino
+    const condicion = {
+      activa: true,
+      ...(filtros.autor && { autor: new Types.ObjectId(filtros.autor) }),
+    };
+
+    // Por likes desempata la fecha: así el orden es siempre el mismo y no se repiten entre páginas
+    const orden: Record<string, 1 | -1> =
+      filtros.orden === 'likes' ? { cantidadLikes: -1, fecha: -1 } : { fecha: -1 };
+
+    const publicaciones = await this.publicacionModel
+      .find(condicion)
+      .sort(orden) // primero ordena
+      .skip(filtros.offset) // saltea las de páginas anteriores
+      .limit(filtros.limit) // trae solo las de esta página
+      .populate('autor', 'nombreUsuario imagenPerfil'); // cambia el id del autor por esos dos datos
+
+    // El total hace falta para que el front sepa cuántas páginas hay
+    const total = await this.publicacionModel.countDocuments(condicion);
+
+    return { publicaciones, total };
   }
 
   findOne(id: number) {

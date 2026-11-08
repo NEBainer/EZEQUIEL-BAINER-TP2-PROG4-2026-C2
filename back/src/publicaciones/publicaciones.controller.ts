@@ -5,6 +5,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Req,
   UploadedFile,
   UseGuards,
@@ -13,6 +14,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { PublicacionesService } from './publicaciones.service.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
+import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
 import { TokenGuard } from '../auth/token.guard.js';
 import type { RequestConUsuario } from '../auth/token.guard.js';
 
@@ -34,9 +36,10 @@ export class PublicacionesController {
     return this.publicacionesService.crear(datos, req.usuario.id, archivo);
   }
 
+  // Filtros por la URL: ?orden=likes&autor=...&offset=0&limit=10
   @Get()
-  findAll() {
-    return this.publicacionesService.findAll();
+  listar(@Query() filtros: ListarPublicacionesDto) {
+    return this.publicacionesService.listar(filtros);
   }
 
   @Get(':id')
