@@ -3,6 +3,7 @@ import { PublicacionesService } from './publicaciones.service.js';
 import { PublicacionesController } from './publicaciones.controller.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Publicacion, PublicacionSchema } from './entities/publicacion.entity.js';
+import { ImagenesModule } from '../imagenes/imagenes.module.js';
 
 @Module({
   imports: [
@@ -13,6 +14,8 @@ import { Publicacion, PublicacionSchema } from './entities/publicacion.entity.js
         schema: PublicacionSchema,
       },
     ]),
+    // Trae ImagenesService para subir la imagen de cada publicación
+    ImagenesModule,
   ],
   controllers: [PublicacionesController],
   providers: [PublicacionesService],

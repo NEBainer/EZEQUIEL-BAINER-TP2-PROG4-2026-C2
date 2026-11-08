@@ -1,8 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Req,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { PublicacionesService } from './publicaciones.service.js';
-import { CreatePublicacionDto } from './dto/create-publicacion.dto.js';
-import { UpdatePublicacionDto } from './dto/update-publicacion.dto.js';
+import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { TokenGuard } from '../auth/token.guard.js';
+import type { RequestConUsuario } from '../auth/token.guard.js';
 
 // Todas las rutas de publicaciones requieren haber iniciado sesión
 @UseGuards(TokenGuard)
@@ -10,9 +22,16 @@ import { TokenGuard } from '../auth/token.guard.js';
 export class PublicacionesController {
   constructor(private readonly publicacionesService: PublicacionesService) {}
 
+  // Recibe form-data: los textos van al DTO y la imagen opcional (máx. 2 MB) a "archivo"
   @Post()
-  create(@Body() createPublicacionDto: CreatePublicacionDto) {
-    return this.publicacionesService.create(createPublicacionDto);
+  @UseInterceptors(FileInterceptor('imagen', { limits: { fileSize: 2 * 1024 * 1024 } }))
+  crear(
+    @Body() datos: CrearPublicacionDto,
+    @Req() req: RequestConUsuario,
+    @UploadedFile() archivo?: Express.Multer.File,
+  ) {
+    // El autor es quien dice el token verificado por el guard
+    return this.publicacionesService.crear(datos, req.usuario.id, archivo);
   }
 
   @Get()
@@ -23,11 +42,6 @@ export class PublicacionesController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.publicacionesService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePublicacionDto: UpdatePublicacionDto) {
-    return this.publicacionesService.update(+id, updatePublicacionDto);
   }
 
   @Delete(':id')
