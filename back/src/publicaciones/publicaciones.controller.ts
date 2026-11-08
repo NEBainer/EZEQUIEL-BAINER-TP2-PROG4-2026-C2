@@ -1,8 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { PublicacionesService } from './publicaciones.service.js';
 import { CreatePublicacionDto } from './dto/create-publicacion.dto.js';
 import { UpdatePublicacionDto } from './dto/update-publicacion.dto.js';
+import { TokenGuard } from '../auth/token.guard.js';
 
+// Todas las rutas de publicaciones requieren haber iniciado sesión
+@UseGuards(TokenGuard)
 @Controller('publicaciones')
 export class PublicacionesController {
   constructor(private readonly publicacionesService: PublicacionesService) {}

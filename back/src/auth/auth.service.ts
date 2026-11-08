@@ -1,5 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { Types } from 'mongoose';
 import { IniciarSesionDto } from './dto/iniciar-sesion.dto.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
@@ -22,8 +24,9 @@ export class AuthService {
       urlImagen = await this.imagenesService.subirImagen(archivo, 'perfiles');
     }
 
-    // 3. Se guarda con la contraseña hasheada y se devuelve sin ella
-    return this.usuariosService.crear(datos, urlImagen);
+    // 3. Se guarda con la contraseña hasheada y se devuelve sin ella, junto con su token
+    const usuario = await this.usuariosService.crear(datos, urlImagen);
+    return { usuario, token: this.generarToken(usuario) };
   }
 
   async login(datos: IniciarSesionDto) {
@@ -38,6 +41,23 @@ export class AuthService {
       throw new UnauthorizedException('Usuario o contraseña incorrectos');
     }
 
-    return this.usuariosService.quitarContrasena(usuario);
+    const usuarioSinContrasena = this.usuariosService.quitarContrasena(usuario);
+    return { usuario: usuarioSinContrasena, token: this.generarToken(usuarioSinContrasena) };
+  }
+
+  private generarToken(usuario: { _id: Types.ObjectId; nombreUsuario: string; perfil: string }) {
+    // JWT trabaja con fechas en segundos, no en milisegundos
+    const ahora = Math.floor(Date.now() / 1000);
+
+    // El contenido del token se puede leer: solo datos necesarios y nunca la contraseña
+    const payload = {
+      id: usuario._id.toString(),
+      nombreUsuario: usuario.nombreUsuario,
+      perfil: usuario.perfil,
+      iat: ahora,
+      exp: ahora + 60 * 15, // vence a los 15 minutos
+    };
+
+    return jwt.sign(payload, process.env.JWT_SECRETO || '');
   }
 }
