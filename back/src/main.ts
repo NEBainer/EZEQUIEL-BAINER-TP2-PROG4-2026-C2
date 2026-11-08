@@ -7,6 +7,9 @@ async function bootstrap() {
   // Valida todos los DTOs antes de llegar al controller. Si algo no cumple, responde 400.
   // whitelist: descarta los campos que no están en el DTO (ej.: alguien que mande perfil "administrador")
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+  // Solo el front (localhost:4200 en desarrollo, la URL de Render en el deploy) puede leer las respuestas desde el navegador.
+  // Sin credentials: el token viaja en el header Authorization, no en cookies (D-04).
+  app.enableCors({ origin: process.env.FRONT_URL || '' });
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();

@@ -1,6 +1,56 @@
 <main class="pantalla-auth">
   <p class="logo">Fichín</p>
   <h1>Iniciar sesión</h1>
-  <!-- El formulario de login llega en la próxima tarea -->
-  <p>¿No tenés cuenta? <a routerLink="/auth/registro">Registrate</a></p>
+
+  <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <div class="campo">
+      <label for="correoOUsuario">Correo o nombre de usuario</label>
+      <input
+        id="correoOUsuario"
+        type="text"
+        formControlName="correoOUsuario"
+        autocomplete="username"
+        spellcheck="false"
+        [attr.aria-invalid]="formulario.controls.correoOUsuario.touched && formulario.controls.correoOUsuario.invalid"
+        aria-describedby="error-correoOUsuario"
+      />
+      @if (formulario.controls.correoOUsuario.touched && formulario.controls.correoOUsuario.invalid) {
+        <p class="campo-error" id="error-correoOUsuario">Ingresá tu correo o nombre de usuario.</p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="contrasena">Contraseña</label>
+      <input
+        id="contrasena"
+        type="password"
+        formControlName="contrasena"
+        autocomplete="current-password"
+        [attr.aria-invalid]="formulario.controls.contrasena.touched && formulario.controls.contrasena.invalid"
+        aria-describedby="error-contrasena"
+      />
+      @if (formulario.controls.contrasena.touched && formulario.controls.contrasena.errors; as errores) {
+        <p class="campo-error" id="error-contrasena">
+          @if (errores['required']) {
+            Ingresá tu contraseña.
+          } @else if (errores['minlength']) {
+            La contraseña tiene al menos 8 caracteres.
+          } @else {
+            La contraseña tiene al menos una mayúscula y un número.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Error que viene del servidor (401 o sin conexión); role="alert" lo anuncia el lector de pantalla -->
+    @if (errorServidor()) {
+      <p class="aviso-error" role="alert">{{ errorServidor() }}</p>
+    }
+
+    <button class="boton boton-ancho" type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Ingresando…' : 'Iniciar sesión' }}
+    </button>
+  </form>
+
+  <p class="pie-auth">¿No tenés cuenta? <a routerLink="/auth/registro">Registrate</a></p>
 </main>
