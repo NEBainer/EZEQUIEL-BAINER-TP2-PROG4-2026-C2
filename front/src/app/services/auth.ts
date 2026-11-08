@@ -14,4 +14,10 @@ export class Auth {
   login(datos: DatosLogin) {
     return this.http.post<Usuario>(`${this.apiUrl}/login`, datos);
   }
+
+  // Se manda como FormData (multipart/form-data) porque puede llevar la foto de perfil (D-08).
+  // Devuelve el usuario creado (201) o un error 400 (datos inválidos, correo o usuario repetido)
+  registro(datos: FormData) {
+    return this.http.post<Usuario>(`${this.apiUrl}/registro`, datos);
+  }
 }

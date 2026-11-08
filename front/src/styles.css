@@ -235,3 +235,19 @@ select {
   margin-top: var(--espacio-6);
   text-align: center;
 }
+
+.campo-ayuda {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.opcional {
+  color: var(--color-texto-suave);
+  font-weight: 400;
+}
+
+.campo input[type='file'] {
+  padding: var(--espacio-2);
+  cursor: pointer;
+}

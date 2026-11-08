@@ -1,6 +1,134 @@
-<main class="pantalla-auth">
+<main class="pantalla-auth pantalla-registro">
   <p class="logo">Fichín</p>
-  <h1>Crear cuenta</h1>
-  <!-- El formulario de registro llega en una próxima tarea -->
-  <p>¿Ya tenés cuenta? <a routerLink="/auth/login">Iniciá sesión</a></p>
+
+  @if (cuentaCreada()) {
+    <!-- Éxito: se confirma y se ofrece el siguiente paso -->
+    <section class="exito" role="status">
+      <h1>¡Cuenta creada!</h1>
+      <p>Ya podés iniciar sesión con tu correo o tu nombre de usuario.</p>
+      <a class="boton boton-ancho" routerLink="/auth/login">Iniciar sesión</a>
+    </section>
+  } @else {
+    <h1>Crear cuenta</h1>
+
+    <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+      <div class="par">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" formControlName="nombre" autocomplete="given-name"
+            [attr.aria-invalid]="invalido('nombre')" aria-describedby="error-nombre" />
+          @if (invalido('nombre')) {
+            <p class="campo-error" id="error-nombre">
+              {{ formulario.controls.nombre.hasError('required') ? 'Ingresá tu nombre.' : 'Máximo 50 caracteres.' }}
+            </p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="apellido">Apellido</label>
+          <input id="apellido" type="text" formControlName="apellido" autocomplete="family-name"
+            [attr.aria-invalid]="invalido('apellido')" aria-describedby="error-apellido" />
+          @if (invalido('apellido')) {
+            <p class="campo-error" id="error-apellido">
+              {{ formulario.controls.apellido.hasError('required') ? 'Ingresá tu apellido.' : 'Máximo 50 caracteres.' }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input id="correo" type="email" formControlName="correo" autocomplete="email" spellcheck="false"
+          [attr.aria-invalid]="invalido('correo')" aria-describedby="error-correo" />
+        @if (invalido('correo')) {
+          <p class="campo-error" id="error-correo">
+            {{ formulario.controls.correo.hasError('required') ? 'Ingresá tu correo.' : 'Revisá el formato del correo (ej.: nombre@mail.com).' }}
+          </p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="nombreUsuario">Nombre de usuario</label>
+        <input id="nombreUsuario" type="text" formControlName="nombreUsuario" autocomplete="username" spellcheck="false"
+          [attr.aria-invalid]="invalido('nombreUsuario')" aria-describedby="error-nombreUsuario" />
+        @if (invalido('nombreUsuario')) {
+          <p class="campo-error" id="error-nombreUsuario">
+            {{ formulario.controls.nombreUsuario.hasError('required') ? 'Elegí un nombre de usuario.' : 'Entre 3 y 20 caracteres.' }}
+          </p>
+        }
+      </div>
+
+      <div class="par">
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" type="password" formControlName="contrasena" autocomplete="new-password"
+            [attr.aria-invalid]="invalido('contrasena')" aria-describedby="ayuda-contrasena error-contrasena" />
+          <p class="campo-ayuda" id="ayuda-contrasena">8 caracteres o más, con una mayúscula y un número.</p>
+          @if (invalido('contrasena')) {
+            <p class="campo-error" id="error-contrasena">
+              @if (formulario.controls.contrasena.hasError('required')) {
+                Ingresá una contraseña.
+              } @else if (formulario.controls.contrasena.hasError('minlength')) {
+                Le faltan caracteres: tiene que tener al menos 8.
+              } @else {
+                Le falta una mayúscula o un número.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="repetirContrasena">Repetir contraseña</label>
+          <input id="repetirContrasena" type="password" formControlName="repetirContrasena" autocomplete="new-password"
+            [attr.aria-invalid]="repeticionInvalida()" aria-describedby="error-repetirContrasena" />
+          @if (repeticionInvalida()) {
+            <p class="campo-error" id="error-repetirContrasena">
+              {{ formulario.controls.repetirContrasena.hasError('required') ? 'Repetí la contraseña.' : 'Las contraseñas no coinciden.' }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="fechaNacimiento">Fecha de nacimiento</label>
+        <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" autocomplete="bday"
+          [attr.aria-invalid]="invalido('fechaNacimiento')" aria-describedby="error-fechaNacimiento" />
+        @if (invalido('fechaNacimiento')) {
+          <p class="campo-error" id="error-fechaNacimiento">Ingresá tu fecha de nacimiento.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+        <textarea id="descripcion" formControlName="descripcion" rows="3"
+          placeholder="Fan del Metal Slug, campeón de barrio en el Street Fighter II…"
+          [attr.aria-invalid]="invalido('descripcion')" aria-describedby="error-descripcion"></textarea>
+        @if (invalido('descripcion')) {
+          <p class="campo-error" id="error-descripcion">Máximo 200 caracteres.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="imagenPerfil">Foto de perfil <span class="opcional">(opcional)</span></label>
+        <input id="imagenPerfil" type="file" accept="image/*" (change)="cargarImagen($event)"
+          [attr.aria-invalid]="invalido('imagenPerfil')" aria-describedby="ayuda-imagen error-imagenPerfil" />
+        <p class="campo-ayuda" id="ayuda-imagen">Una imagen de hasta 2 MB.</p>
+        @if (invalido('imagenPerfil')) {
+          <p class="campo-error" id="error-imagenPerfil">
+            {{ formulario.controls.imagenPerfil.hasError('noEsImagen') ? 'El archivo tiene que ser una imagen.' : 'La imagen pesa más de 2 MB.' }}
+          </p>
+        }
+      </div>
+
+      @if (errorServidor()) {
+        <p class="aviso-error" role="alert">{{ errorServidor() }}</p>
+      }
+
+      <button class="boton boton-ancho" type="submit" [disabled]="cargando()">
+        {{ cargando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <p class="pie-auth">¿Ya tenés cuenta? <a routerLink="/auth/login">Iniciá sesión</a></p>
+  }
 </main>
