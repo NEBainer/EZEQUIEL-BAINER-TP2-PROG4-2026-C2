@@ -1,23 +1,57 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { DatosLogin, Usuario } from '../interfaces/usuario';
+import { DatosLogin, RespuestaAuth, Usuario } from '../interfaces/usuario';
 
-// Comunicación con las rutas /auth del back. Los componentes nunca llaman al back directamente.
+const CLAVE_TOKEN = 'token';
+const CLAVE_USUARIO = 'usuario';
+
+// Comunicación con las rutas /auth del back y datos de la sesión actual.
+// Los componentes nunca llaman al back directamente.
 @Service()
 export class Auth {
   private http = inject(HttpClient);
 
   private apiUrl = `${environment.apiUrl}/auth`;
 
-  // Devuelve el usuario sin la contraseña (200) o un error 401 si los datos no coinciden
+  // Quién inició sesión. Arranca con lo guardado para no perder la sesión al recargar la página.
+  usuarioActual = signal<Usuario | null>(this.leerUsuarioGuardado());
+
+  // Responde 200 con el usuario y su token, o 401 si los datos no coinciden
   login(datos: DatosLogin) {
-    return this.http.post<Usuario>(`${this.apiUrl}/login`, datos);
+    return this.http
+      .post<RespuestaAuth>(`${this.apiUrl}/login`, datos)
+      .pipe(tap((respuesta) => this.guardarSesion(respuesta)));
   }
 
   // Se manda como FormData (multipart/form-data) porque puede llevar la foto de perfil (D-08).
-  // Devuelve el usuario creado (201) o un error 400 (datos inválidos, correo o usuario repetido)
+  // Responde 201 con el usuario y su token, o 400 (datos inválidos, correo o usuario repetido)
   registro(datos: FormData) {
-    return this.http.post<Usuario>(`${this.apiUrl}/registro`, datos);
+    return this.http
+      .post<RespuestaAuth>(`${this.apiUrl}/registro`, datos)
+      .pipe(tap((respuesta) => this.guardarSesion(respuesta)));
+  }
+
+  cerrarSesion() {
+    localStorage.removeItem(CLAVE_TOKEN);
+    localStorage.removeItem(CLAVE_USUARIO);
+    this.usuarioActual.set(null);
+  }
+
+  // El token lo lee el interceptor para mandarlo en cada petición
+  obtenerToken() {
+    return localStorage.getItem(CLAVE_TOKEN);
+  }
+
+  private guardarSesion(respuesta: RespuestaAuth) {
+    localStorage.setItem(CLAVE_TOKEN, respuesta.token);
+    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(respuesta.usuario));
+    this.usuarioActual.set(respuesta.usuario);
+  }
+
+  private leerUsuarioGuardado(): Usuario | null {
+    const guardado = localStorage.getItem(CLAVE_USUARIO);
+    return guardado ? JSON.parse(guardado) : null;
   }
 }

@@ -74,14 +74,9 @@ export class Registro {
     }
   }
 
-  irAlLogin() {
-    this.router.navigate(['/auth/login']);
-  }
-
-  // Si cierra el modal sin ir al login, el formulario queda limpio para no reenviar los mismos datos
-  cerrarModal() {
-    this.cuentaCreada.set(false);
-    this.formulario.reset();
+  // El registro ya dejó la sesión iniciada: cerrar el modal de cualquier forma lleva a la app
+  entrar() {
+    this.router.navigate(['/publicaciones']);
   }
 
   enviar() {

@@ -126,7 +126,7 @@
 
 <!-- Éxito: se confirma con el modal y se ofrece el siguiente paso -->
 @if (cuentaCreada()) {
-  <app-modal titulo="¡Cuenta creada!" textoConfirmar="Iniciar sesión" (confirmar)="irAlLogin()" (cancelar)="cerrarModal()">
-    <p>Ya podés iniciar sesión con tu correo o tu nombre de usuario.</p>
+  <app-modal titulo="¡Cuenta creada!" textoConfirmar="Entrar" (confirmar)="entrar()" (cancelar)="entrar()">
+    <p>Ya iniciaste sesión. Bienvenido a Fichín.</p>
   </app-modal>
 }

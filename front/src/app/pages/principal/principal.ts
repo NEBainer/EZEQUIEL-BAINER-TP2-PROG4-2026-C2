@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 // Contenedor de las pantallas con sesión: barra de navegación + la pantalla actual en su router-outlet
 @Component({
@@ -8,4 +9,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './principal.css',
   templateUrl: './principal.html',
 })
-export class Principal {}
+export class Principal {
+  private auth = inject(Auth);
+  private router = inject(Router);
+
+  cerrarSesion() {
+    this.auth.cerrarSesion();
+    this.router.navigate(['/auth/login']);
+  }
+}

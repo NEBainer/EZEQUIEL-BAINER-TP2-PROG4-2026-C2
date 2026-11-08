@@ -17,3 +17,9 @@ export interface DatosLogin {
   correoOUsuario: string;
   contrasena: string;
 }
+
+// Lo que responde el back al iniciar sesión o registrarse
+export interface RespuestaAuth {
+  usuario: Usuario;
+  token: string;
+}
