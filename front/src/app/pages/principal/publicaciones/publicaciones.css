@@ -32,6 +32,11 @@ h1 {
   background-color: var(--color-superficie);
 }
 
+.publicar,
+.nueva {
+  margin-bottom: var(--espacio-6);
+}
+
 .aviso-error {
   margin-bottom: var(--espacio-4);
 }

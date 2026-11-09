@@ -1,0 +1,22 @@
+.caja {
+  padding: var(--espacio-4);
+  border: var(--borde-grosor) solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.campo input:not([type='file']),
+.campo textarea {
+  background-color: var(--color-fondo);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* La acción principal queda al final, a la derecha */
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+}

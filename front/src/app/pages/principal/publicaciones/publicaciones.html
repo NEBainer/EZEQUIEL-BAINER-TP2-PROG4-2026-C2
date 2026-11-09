@@ -9,6 +9,14 @@
   </div>
 </div>
 
+@if (publicando()) {
+  <div class="nueva">
+    <app-nueva-publicacion (publicada)="alPublicar()" (cancelar)="publicando.set(false)" />
+  </div>
+} @else {
+  <button class="boton boton-ancho publicar" type="button" (click)="publicando.set(true)">Publicar</button>
+}
+
 <!-- Error de una acción puntual (me gusta o eliminar): la lista sigue visible -->
 @if (errorAccion()) {
   <p class="aviso-error" role="alert">{{ errorAccion() }}</p>

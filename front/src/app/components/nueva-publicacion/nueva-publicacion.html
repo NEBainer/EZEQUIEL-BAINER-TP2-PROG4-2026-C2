@@ -1,0 +1,46 @@
+<form class="formulario caja" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+  <div class="campo">
+    <label for="titulo">Título</label>
+    <input id="titulo" type="text" formControlName="titulo"
+      [attr.aria-invalid]="invalido('titulo')" aria-describedby="error-titulo" />
+    @if (invalido('titulo')) {
+      <p class="campo-error" id="error-titulo">
+        {{ formulario.controls.titulo.hasError('required') ? 'Escribí un título.' : 'Máximo 100 caracteres.' }}
+      </p>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" formControlName="mensaje" rows="4"
+      [attr.aria-invalid]="invalido('mensaje')" aria-describedby="error-mensaje"></textarea>
+    @if (invalido('mensaje')) {
+      <p class="campo-error" id="error-mensaje">
+        {{ formulario.controls.mensaje.hasError('required') ? 'Escribí un mensaje.' : 'Máximo 1000 caracteres.' }}
+      </p>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="imagen">Imagen <span class="opcional">(opcional)</span></label>
+    <input id="imagen" type="file" accept="image/*" (change)="cargarImagen($event)"
+      [attr.aria-invalid]="invalido('imagen')" aria-describedby="ayuda-imagen error-imagen" />
+    <p class="campo-ayuda" id="ayuda-imagen">Una imagen de hasta 2 MB.</p>
+    @if (invalido('imagen')) {
+      <p class="campo-error" id="error-imagen">
+        {{ formulario.controls.imagen.hasError('noEsImagen') ? 'El archivo tiene que ser una imagen.' : 'La imagen pesa más de 2 MB.' }}
+      </p>
+    }
+  </div>
+
+  @if (errorServidor()) {
+    <p class="aviso-error" role="alert">{{ errorServidor() }}</p>
+  }
+
+  <div class="acciones">
+    <button class="boton boton-secundario" type="button" (click)="cancelar.emit()">Cancelar</button>
+    <button class="boton" type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Publicando…' : 'Publicar' }}
+    </button>
+  </div>
+</form>

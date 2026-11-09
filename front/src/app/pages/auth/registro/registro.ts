@@ -4,9 +4,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth';
 import { contrasenasCoinciden } from '../../../validadores/contrasenas-coinciden';
+import { imagenValida } from '../../../validadores/imagen-valida';
 import { Modal } from '../../../components/modal/modal';
-
-const TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024; // 2 MB, el mismo límite que el back
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, Modal],
@@ -35,7 +34,7 @@ export class Registro {
       repetirContrasena: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
       fechaNacimiento: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
       descripcion: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(200)] }),
-      imagenPerfil: new FormControl<File | null>(null),
+      imagenPerfil: new FormControl<File | null>(null, { validators: [imagenValida] }),
     },
     // Validador de grupo: necesita ver los dos campos de contraseña a la vez
     { validators: contrasenasCoinciden },
@@ -67,11 +66,6 @@ export class Registro {
 
     control.setValue(archivo);
     control.markAsTouched();
-    if (archivo && !archivo.type.startsWith('image/')) {
-      control.setErrors({ noEsImagen: true });
-    } else if (archivo && archivo.size > TAMANO_MAXIMO_IMAGEN) {
-      control.setErrors({ muyGrande: true });
-    }
   }
 
   // El registro ya dejó la sesión iniciada: cerrar el modal de cualquier forma lleva a la app

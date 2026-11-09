@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Modal } from '../../../components/modal/modal';
+import { NuevaPublicacion } from '../../../components/nueva-publicacion/nueva-publicacion';
 import { Publicacion } from '../../../components/publicacion/publicacion';
 import { Publicacion as DatosPublicacion } from '../../../interfaces/publicacion';
 import { Auth } from '../../../services/auth';
@@ -11,7 +12,7 @@ import { Publicaciones as PublicacionesService } from '../../../services/publica
 const POR_PAGINA = 10;
 
 @Component({
-  imports: [Modal, Publicacion, RouterLink],
+  imports: [Modal, NuevaPublicacion, Publicacion, RouterLink],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',
@@ -32,6 +33,7 @@ export class Publicaciones implements OnInit, OnDestroy {
   sesionVencida = signal(false);
   errorAccion = signal('');
   likesEnCurso = signal<string[]>([]);
+  publicando = signal(false); // true = formulario de nueva publicación abierto
 
   // La publicación que espera confirmación para eliminarse (null = modal cerrado)
   aEliminar = signal<DatosPublicacion | null>(null);
@@ -78,6 +80,14 @@ export class Publicaciones implements OnInit, OnDestroy {
           this.error.set(this.mensajeDeError(error, 'No se pudieron cargar las publicaciones.'));
         },
       });
+  }
+
+  // Vuelve a la primera página por fecha, para que se vea lo que se acaba de publicar
+  alPublicar() {
+    this.publicando.set(false);
+    this.orden.set('fecha');
+    this.pagina.set(1);
+    this.cargar();
   }
 
   cambiarOrden(evento: Event) {
