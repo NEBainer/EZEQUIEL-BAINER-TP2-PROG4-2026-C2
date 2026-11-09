@@ -4,14 +4,15 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-3);
-  margin-bottom: var(--espacio-4);
+  margin-bottom: var(--espacio-3);
 }
 
 h1 {
   margin: 0;
-  font-family: var(--fuente-pixel);
-  font-size: var(--texto-titulo);
-  font-weight: 400;
+}
+
+.controles {
+  margin-bottom: var(--espacio-4);
 }
 
 .orden {
@@ -28,13 +29,18 @@ h1 {
   min-height: 2.75rem;
   padding: var(--espacio-2);
   border: var(--borde-grosor) solid var(--color-borde);
-  border-radius: var(--radio);
   background-color: var(--color-superficie);
 }
 
-.publicar,
 .nueva {
   margin-bottom: var(--espacio-6);
+}
+
+/* En el celular, la acción principal ocupa todo el ancho */
+@media (max-width: 767px) {
+  .publicar {
+    width: 100%;
+  }
 }
 
 .aviso-error {

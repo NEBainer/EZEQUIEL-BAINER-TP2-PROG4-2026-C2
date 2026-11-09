@@ -1,8 +1,8 @@
 <main class="pantalla-auth">
-  <p class="logo">Fichín</p>
+  <app-logo [tamano]="64" />
   <h1>Iniciar sesión</h1>
 
-  <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+  <form class="formulario panel" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
     <div class="campo">
       <label for="correoOUsuario">Correo o nombre de usuario</label>
       <input
@@ -47,7 +47,7 @@
       <p class="aviso-error" role="alert">{{ errorServidor() }}</p>
     }
 
-    <button class="boton boton-ancho" type="submit" [disabled]="cargando()">
+    <button class="boton boton-ancho" type="submit" appChispas [disabled]="cargando()">
       {{ cargando() ? 'Ingresando…' : 'Iniciar sesión' }}
     </button>
   </form>

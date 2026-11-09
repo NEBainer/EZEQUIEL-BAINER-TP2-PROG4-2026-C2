@@ -1,0 +1,14 @@
+.logo {
+  display: inline-block;
+  color: var(--color-marca);
+  font-family: var(--fuente-pixel);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* La base baja un poco para que el palo quede a la altura de las letras */
+img {
+  display: inline-block;
+  margin: 0 0.05em -0.2em;
+  vertical-align: baseline;
+}

@@ -1,4 +1,4 @@
-<form class="formulario caja" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+<form class="formulario panel" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
   <div class="campo">
     <label for="titulo">Título</label>
     <input id="titulo" type="text" formControlName="titulo"
@@ -39,7 +39,7 @@
 
   <div class="acciones">
     <button class="boton boton-secundario" type="button" (click)="cancelar.emit()">Cancelar</button>
-    <button class="boton" type="submit" [disabled]="enviando()">
+    <button class="boton" type="submit" appChispas [disabled]="enviando()">
       {{ enviando() ? 'Publicando…' : 'Publicar' }}
     </button>
   </div>

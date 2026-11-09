@@ -2,6 +2,7 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { Chispas } from '../../../directivas/chispas';
 import { Modal } from '../../../components/modal/modal';
 import { NuevaPublicacion } from '../../../components/nueva-publicacion/nueva-publicacion';
 import { Publicacion } from '../../../components/publicacion/publicacion';
@@ -12,7 +13,7 @@ import { Publicaciones as PublicacionesService } from '../../../services/publica
 const POR_PAGINA = 10;
 
 @Component({
-  imports: [Modal, NuevaPublicacion, Publicacion, RouterLink],
+  imports: [Chispas, Modal, NuevaPublicacion, Publicacion, RouterLink],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',

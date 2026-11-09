@@ -3,10 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Publicaciones } from '../../services/publicaciones';
 import { imagenValida } from '../../validadores/imagen-valida';
+import { Chispas } from '../../directivas/chispas';
 
 // Formulario para publicar. Envía por su cuenta y avisa al padre cuando termina.
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [Chispas, ReactiveFormsModule],
   selector: 'app-nueva-publicacion',
   styleUrl: './nueva-publicacion.css',
   templateUrl: './nueva-publicacion.html',

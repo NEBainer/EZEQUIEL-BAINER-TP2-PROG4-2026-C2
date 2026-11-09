@@ -1,50 +1,55 @@
-<article class="cartucho">
-  <div class="interior">
-    <!-- Franja roja: la etiqueta del cartucho -->
-    <div class="etiqueta" aria-hidden="true"></div>
-
-    <header class="autor">
-      @if (publicacion().autor.imagenPerfil; as foto) {
-        <img class="avatar" [src]="foto" alt="" width="44" height="44" />
-      } @else {
-        <span class="avatar avatar-inicial" aria-hidden="true">{{ inicial() }}</span>
-      }
-      <div>
-        <p class="nombre">{{ publicacion().autor.nombreUsuario }}</p>
-        <time class="fecha" [attr.datetime]="publicacion().fecha">
-          {{ publicacion().fecha | date: 'dd/MM/yyyy HH:mm' }}
-        </time>
-      </div>
-    </header>
-
-    <h2 class="titulo">{{ publicacion().titulo }}</h2>
-    <p class="mensaje">{{ publicacion().mensaje }}</p>
-
-    @if (publicacion().imagen; as imagen) {
-      <img class="imagen" [src]="imagen" [alt]="'Imagen de: ' + publicacion().titulo" loading="lazy" />
+<article class="panel">
+  <header class="autor">
+    @if (publicacion().autor.imagenPerfil; as foto) {
+      <img class="avatar" [src]="foto" alt="" width="44" height="44" />
+    } @else {
+      <span class="avatar avatar-inicial" aria-hidden="true">{{ inicial() }}</span>
     }
+    <div>
+      <p class="nombre">{{ publicacion().autor.nombreUsuario }}</p>
+      <time class="fecha" [attr.datetime]="publicacion().fecha">
+        {{ publicacion().fecha | date: 'dd/MM/yyyy HH:mm' }}
+      </time>
+    </div>
+  </header>
 
-    <footer class="acciones">
-      @if (soloLectura()) {
-        <p class="total-me-gusta"><span aria-hidden="true">♥</span> {{ publicacion().cantidadLikes }} me gusta</p>
-      } @else {
-        <button
-          class="me-gusta"
-          type="button"
-          [class.activo]="dioLike()"
-          [attr.aria-pressed]="dioLike()"
-          [disabled]="likeEnCurso()"
-          (click)="alternarLike.emit()"
-        >
-          <span aria-hidden="true">♥</span>
-          Me gusta
-          <span class="cantidad">{{ publicacion().cantidadLikes }}</span>
-        </button>
+  <h2 class="titulo">{{ publicacion().titulo }}</h2>
+  <p class="mensaje">{{ publicacion().mensaje }}</p>
 
-        @if (puedeEliminar()) {
-          <button class="eliminar" type="button" (click)="eliminar.emit()">Eliminar</button>
+  @if (publicacion().imagen; as imagen) {
+    <img class="imagen" [src]="imagen" [alt]="'Imagen de: ' + publicacion().titulo" loading="lazy" />
+  }
+
+  <footer class="acciones">
+    @if (soloLectura()) {
+      <p class="total-me-gusta">
+        <app-corazon [lleno]="publicacion().cantidadLikes > 0" />
+        {{ publicacion().cantidadLikes }} me gusta
+      </p>
+    } @else {
+      <button
+        class="me-gusta"
+        type="button"
+        [attr.aria-pressed]="dioLike()"
+        [disabled]="likeEnCurso()"
+        (click)="tocarMeGusta()"
+      >
+        <span [class.latido]="latiendo()" (animationend)="latiendo.set(false)">
+          <app-corazon [lleno]="dioLike()" />
+        </span>
+        Me gusta
+        <span>{{ publicacion().cantidadLikes }}</span>
+
+        @for (id of corazonesExtra(); track id) {
+          <span class="mas-uno" aria-hidden="true" (animationend)="quitarCorazonExtra(id)">
+            <app-corazon [lleno]="true" [ancho]="16" />+1
+          </span>
         }
+      </button>
+
+      @if (puedeEliminar()) {
+        <button class="eliminar" type="button" (click)="eliminar.emit()">Eliminar</button>
       }
-    </footer>
-  </div>
+    }
+  </footer>
 </article>

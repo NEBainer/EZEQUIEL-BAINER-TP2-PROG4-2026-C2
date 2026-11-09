@@ -5,19 +5,21 @@
   z-index: 100;
   display: flex;
   align-items: flex-end;
-  background-color: rgb(0 0 0 / 0.6);
+  padding: var(--espacio-2);
+  background-color: rgb(0 0 0 / 0.7);
 }
 
 .caja {
   width: 100%;
-  padding: var(--espacio-6) var(--espacio-4) calc(var(--espacio-6) + env(safe-area-inset-bottom));
-  border-top: 4px solid var(--color-marca);
-  background-color: var(--color-superficie);
+  padding: var(--espacio-6) var(--espacio-4) calc(var(--espacio-4) + env(safe-area-inset-bottom));
   color: var(--color-texto);
 }
 
 h2 {
-  font-size: var(--texto-titulo);
+  color: var(--color-marca);
+  font-family: var(--fuente-pixel);
+  font-size: var(--texto-grande);
+  font-weight: 400;
 }
 
 .cuerpo {
@@ -42,9 +44,6 @@ h2 {
   .caja {
     max-width: 28rem;
     padding: var(--espacio-6);
-    border: var(--borde-grosor) solid var(--color-borde);
-    border-top: 4px solid var(--color-marca);
-    border-radius: var(--radio);
   }
 
   .acciones {
@@ -53,10 +52,10 @@ h2 {
   }
 }
 
-/* Aparece con un fundido corto; se desactiva si el sistema pide menos movimiento */
+/* Aparece a saltos; se desactiva si el sistema pide menos movimiento */
 @media (prefers-reduced-motion: no-preference) {
   .fondo {
-    animation: aparecer 150ms ease-out;
+    animation: aparecer 150ms steps(3);
   }
 }
 

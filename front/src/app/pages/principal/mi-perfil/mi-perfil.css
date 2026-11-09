@@ -1,9 +1,3 @@
-h1 {
-  font-family: var(--fuente-pixel);
-  font-size: var(--texto-titulo);
-  font-weight: 400;
-}
-
 h2 {
   margin-top: var(--espacio-8);
   font-size: var(--texto-grande);
@@ -16,16 +10,13 @@ h2 {
   align-items: center;
   gap: var(--espacio-4);
   padding: var(--espacio-4);
-  border: var(--borde-grosor) solid var(--color-borde);
-  border-radius: var(--radio);
-  background-color: var(--color-superficie);
 }
 
 .foto {
   flex: none;
   width: 7.5rem;
   height: 7.5rem;
-  border-radius: var(--radio);
+  clip-path: var(--escalera);
   object-fit: cover;
 }
 

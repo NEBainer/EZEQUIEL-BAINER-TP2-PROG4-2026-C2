@@ -1,7 +1,7 @@
 <h1>Mi perfil</h1>
 
 @if (usuario(); as usuario) {
-  <section class="tarjeta">
+  <section class="tarjeta panel">
     @if (usuario.imagenPerfil; as foto) {
       <img class="foto" [src]="foto" [alt]="'Foto de perfil de ' + usuario.nombreUsuario" />
     } @else {
@@ -39,7 +39,7 @@
   <h2>Mis últimas publicaciones</h2>
 
   @if (cargando()) {
-    <p class="estado" role="status">Cargando tus publicaciones…</p>
+    <p class="estado parpadeo" role="status">Cargando tus publicaciones…</p>
   } @else if (error()) {
     <div class="estado">
       <p class="aviso-error" role="alert">{{ error() }}</p>

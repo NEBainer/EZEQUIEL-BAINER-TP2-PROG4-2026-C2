@@ -1,15 +1,19 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Publicacion as DatosPublicacion } from '../../interfaces/publicacion';
+import { Sonidos } from '../../services/sonidos';
+import { Corazon } from '../corazon/corazon';
 
-// Cada publicación es un cartucho. Solo muestra y avisa: la página decide qué hacer.
+// Cada publicación es un componente. Muestra y avisa: la página decide qué hacer.
 @Component({
-  imports: [DatePipe],
+  imports: [Corazon, DatePipe],
   selector: 'app-publicacion',
   styleUrl: './publicacion.css',
   templateUrl: './publicacion.html',
 })
 export class Publicacion {
+  private sonidos = inject(Sonidos);
+
   // Datos que entran
   publicacion = input.required<DatosPublicacion>();
   dioLike = input(false);
@@ -23,4 +27,22 @@ export class Publicacion {
 
   // Se muestra en lugar de la foto si el autor no tiene imagen de perfil
   inicial = computed(() => this.publicacion().autor.nombreUsuario.charAt(0).toUpperCase());
+
+  // Corazones "+1" que están subiendo; cada uno se saca cuando termina su animación
+  corazonesExtra = signal<number[]>([]);
+  private proximoCorazon = 0;
+  latiendo = signal(false);
+
+  tocarMeGusta() {
+    this.latiendo.set(true);
+    if (!this.dioLike()) {
+      this.sonidos.reproducirMeGusta();
+      this.corazonesExtra.update((lista) => [...lista, this.proximoCorazon++]);
+    }
+    this.alternarLike.emit();
+  }
+
+  quitarCorazonExtra(id: number) {
+    this.corazonesExtra.update((lista) => lista.filter((corazon) => corazon !== id));
+  }
 }

@@ -3,9 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth';
+import { Logo } from '../../../components/logo/logo';
+import { Chispas } from '../../../directivas/chispas';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [Chispas, Logo, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

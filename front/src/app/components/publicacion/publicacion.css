@@ -1,35 +1,3 @@
-/*
- * Cartucho: esquinas superiores cortadas.
- * El borde es el fondo de .cartucho, que asoma alrededor de .interior
- * (un border común se cortaría en las esquinas).
- */
-.cartucho,
-.interior {
-  clip-path: polygon(
-    var(--corte-cartucho) 0,
-    calc(100% - var(--corte-cartucho)) 0,
-    100% var(--corte-cartucho),
-    100% 100%,
-    0 100%,
-    0 var(--corte-cartucho)
-  );
-}
-
-.cartucho {
-  padding: var(--borde-grosor);
-  background-color: var(--color-borde);
-}
-
-.interior {
-  padding-bottom: var(--espacio-2);
-  background-color: var(--color-superficie);
-}
-
-.etiqueta {
-  height: var(--espacio-3);
-  background-color: var(--color-marca);
-}
-
 .autor {
   display: flex;
   align-items: center;
@@ -41,7 +9,7 @@
   flex: none;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: var(--radio);
+  clip-path: var(--escalera);
   object-fit: cover;
 }
 
@@ -72,19 +40,21 @@
   overflow-wrap: anywhere;
 }
 
-/* Respeta los saltos de línea y no deja que un texto largo rompa el cartucho */
+/* Respeta los saltos de línea y no deja que un texto largo rompa la tarjeta */
 .mensaje {
   margin: 0 var(--espacio-4) var(--espacio-3);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* La imagen se ve entera, sin recortes */
+/* La imagen se ve entera, con un margen para que respire */
 .imagen {
-  width: 100%;
+  width: calc(100% - 2 * var(--espacio-4));
   max-height: 28rem;
-  object-fit: contain;
+  margin: 0 var(--espacio-4);
   background-color: var(--color-fondo);
+  clip-path: var(--escalera);
+  object-fit: contain;
 }
 
 .acciones {
@@ -92,10 +62,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-2);
-  padding: var(--espacio-2) var(--espacio-4) 0;
+  padding: var(--espacio-2) var(--espacio-4) var(--espacio-3);
 }
 
 .total-me-gusta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
   margin: 0;
   padding: var(--espacio-2) 0;
   font-weight: 700;
@@ -104,40 +77,63 @@
 .me-gusta,
 .eliminar {
   min-height: 2.75rem; /* área tocable de 44 px */
-  padding: var(--espacio-2) var(--espacio-3);
-  border-radius: var(--radio);
+  padding: var(--espacio-2) 0;
+  border: none;
+  background: none;
   cursor: pointer;
   font-weight: 700;
 }
 
 .me-gusta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--espacio-2);
-  border: var(--borde-grosor) solid var(--color-borde);
-  background-color: transparent;
-}
-
-.me-gusta:hover {
-  border-color: var(--color-accion);
 }
 
 .me-gusta:disabled {
   cursor: progress;
-  opacity: 0.75;
 }
 
-/* Ya le dio me gusta: no depende solo del color, también cambia el relleno */
-.me-gusta.activo {
-  border-color: var(--color-destacar);
-  background-color: var(--color-destacar);
-  color: var(--color-sobre-destacar);
+/* El corazón late a saltos cuando cambia */
+.latido {
+  display: inline-block;
+  animation: latido 240ms steps(3);
+}
+
+@keyframes latido {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+/* El "+1" sube y se desvanece, como cuando se gana una vida en un juego */
+.mas-uno {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--color-marca);
+  font-family: var(--fuente-pixel);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: mas-uno 750ms steps(9) forwards;
+}
+
+@keyframes mas-uno {
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
 }
 
 .eliminar {
-  border: none;
-  background: none;
-  color: var(--color-error);
+  color: var(--color-marca);
 }
 
 .eliminar:hover {

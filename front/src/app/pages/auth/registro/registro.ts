@@ -6,9 +6,11 @@ import { Auth } from '../../../services/auth';
 import { contrasenasCoinciden } from '../../../validadores/contrasenas-coinciden';
 import { imagenValida } from '../../../validadores/imagen-valida';
 import { Modal } from '../../../components/modal/modal';
+import { Logo } from '../../../components/logo/logo';
+import { Chispas } from '../../../directivas/chispas';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Modal],
+  imports: [Chispas, Logo, ReactiveFormsModule, RouterLink, Modal],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',

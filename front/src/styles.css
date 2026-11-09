@@ -1,26 +1,28 @@
 /*
- * Estilos globales de Fichín.
+ * Estilos globales de Fichín (Arcade Noir, solo modo oscuro).
  * Los tokens (variables CSS) se definen una sola vez acá y los usan todos los componentes:
  * para cambiar un color en toda la app alcanza con cambiarlo en este archivo.
  */
 
-/* ---------- Tokens: modo claro (consola gris de los 90) ---------- */
+/* ---------- Tokens ---------- */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Colores */
-  --color-fondo: #d9d6ce;
-  --color-superficie: #f4f3ef;
-  --color-texto: #1c1c1c;
-  --color-texto-suave: #4a4a48;
-  --color-borde: #77746c;
-  --color-accion: #1d3fa6;
-  --color-sobre-accion: #ffffff;
-  --color-marca: #a01c1c;
-  --color-sobre-marca: #ffffff;
+  --color-fondo: #16151a;
+  --color-superficie: #26252c;
+  --color-texto: #eceae4;
+  --color-texto-suave: #b5b2aa;
+  --color-borde: #8e8c93;       /* controles de formulario: contraste 3:1 */
+  --color-borde-suave: #4a4852; /* paneles: decorativo */
+  --color-sombra: #101012;
+  --color-accion: #8fa8ff;
+  --color-accion-oscuro: #4d62b3;
+  --color-sobre-accion: #16151a;
+  --color-marca: #ff6b6b;
   --color-destacar: #f2c14e;
-  --color-sobre-destacar: #1c1c1c;
-  --color-error: #8a1414;
+  --color-sobre-destacar: #16151a;
+  --color-error: #ff9a90;
 
   /* Tipografía */
   --fuente-pixel: 'Silkscreen', monospace;
@@ -29,7 +31,6 @@
   --texto-base: 1rem;         /* 16 px */
   --texto-grande: 1.25rem;    /* 20 px */
   --texto-titulo: 1.5625rem;  /* 25 px */
-  --texto-logo: 1.9375rem;    /* 31 px */
   --interlineado: 1.6;
 
   /* Espaciados */
@@ -42,41 +43,15 @@
 
   /* Formas */
   --borde-grosor: 2px;
-  --radio: 3px;
-  --corte-cartucho: 10px;     /* esquinas superiores cortadas de cada publicación */
-  --ancho-contenido: 40rem;   /* ~640 px: columna de lectura del feed */
-}
+  --ancho-contenido: 40rem;   /* ~640 px: columna de lectura */
 
-/* ---------- Tokens: modo oscuro (carcasa oscura) ---------- */
-/* Se activa según la preferencia del sistema; [data-tema] queda listo para un botón manual */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema='claro']) {
-    color-scheme: dark;
-    --color-fondo: #232226;
-    --color-superficie: #302f34;
-    --color-texto: #eceae4;
-    --color-texto-suave: #b5b2aa;
-    --color-borde: #8e8c93;
-    --color-accion: #8fa8ff;
-    --color-sobre-accion: #232226;
-    --color-marca: #ff6b6b;
-    --color-sobre-marca: #232226;
-    --color-error: #ff9a90;
-  }
-}
-
-:root[data-tema='oscuro'] {
-  color-scheme: dark;
-  --color-fondo: #232226;
-  --color-superficie: #302f34;
-  --color-texto: #eceae4;
-  --color-texto-suave: #b5b2aa;
-  --color-borde: #8e8c93;
-  --color-accion: #8fa8ff;
-  --color-sobre-accion: #232226;
-  --color-marca: #ff6b6b;
-  --color-sobre-marca: #232226;
-  --color-error: #ff9a90;
+  /* Esquinas en escalera: dos escalones de 4 px en cada esquina */
+  --escalera: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
 }
 
 /* ---------- Base ---------- */
@@ -100,6 +75,12 @@ h2,
 h3 {
   line-height: 1.2;
   margin: 0 0 var(--espacio-4);
+}
+
+h1 {
+  font-family: var(--fuente-pixel);
+  font-size: var(--texto-titulo);
+  font-weight: 400;
 }
 
 a {
@@ -132,11 +113,41 @@ select {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 /* ---------- Piezas compartidas ---------- */
+/*
+ * Panel con esquinas en escalera y sombra plana.
+ * El borde y el relleno son dos capas recortadas detrás del contenido:
+ * así la sombra y el foco de los controles no se cortan.
+ */
+.panel {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(5px 5px 0 var(--color-sombra));
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--escalera);
+}
+
+.panel::before {
+  inset: 0;
+  background-color: var(--color-borde-suave);
+}
+
+.panel::after {
+  inset: var(--borde-grosor);
+  background-color: var(--color-superficie);
+}
+
 /* Marco de las pantallas sin barra (login, registro, página no encontrada) */
 .pantalla-auth {
   max-width: 28rem;
@@ -144,32 +155,43 @@ select {
   padding: var(--espacio-8) var(--espacio-4);
 }
 
-.pantalla-auth .logo {
-  margin: 0 0 var(--espacio-6);
-  color: var(--color-marca);
-  font-family: var(--fuente-pixel);
-  font-size: var(--texto-logo);
+.pantalla-auth app-logo {
+  display: block;
+  margin-bottom: var(--espacio-6);
   text-align: center;
 }
 
-/* Botón de acción principal */
+/* Botón arcade: relieve duro abajo que se hunde al apretarlo */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: var(--espacio-2) var(--espacio-6);
-  border: var(--borde-grosor) solid transparent;
-  border-radius: var(--radio);
+  min-height: 3rem;
+  padding: var(--espacio-2) var(--espacio-6) calc(var(--espacio-2) + 5px);
+  border: none;
   background-color: var(--color-accion);
+  box-shadow: inset 0 -5px 0 var(--color-accion-oscuro);
+  clip-path: var(--escalera);
   color: var(--color-sobre-accion);
-  font-weight: 700;
+  font-family: var(--fuente-pixel);
   text-decoration: none;
   cursor: pointer;
 }
 
 .boton:hover {
   filter: brightness(1.1);
+}
+
+.boton:active {
+  padding-top: calc(var(--espacio-2) + 4px);
+  padding-bottom: calc(var(--espacio-2) + 1px);
+  box-shadow: inset 0 -1px 0 var(--color-accion-oscuro);
+}
+
+/* El botón recorta sus bordes: el foco se dibuja hacia adentro para que se vea */
+.boton:focus-visible {
+  outline-color: var(--color-sobre-accion);
+  outline-offset: -7px;
 }
 
 .boton:disabled {
@@ -180,6 +202,51 @@ select {
 
 .boton-ancho {
   width: 100%;
+}
+
+/* Botón secundario (cancelar, volver): pesa menos que la acción principal */
+.boton-secundario {
+  background-color: var(--color-borde-suave);
+  box-shadow: inset 0 -5px 0 var(--color-sombra);
+  color: var(--color-texto);
+}
+
+.boton-secundario:active {
+  box-shadow: inset 0 -1px 0 var(--color-sombra);
+}
+
+.boton-secundario:focus-visible {
+  outline-color: var(--color-texto);
+}
+
+/* Destellos que salen de un botón al tocarlo (directiva appChispas) */
+.chispa {
+  position: fixed;
+  z-index: 200;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-destacar);
+  pointer-events: none;
+  animation: chispa 360ms steps(5) forwards;
+}
+
+@keyframes chispa {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* Texto que titila a saltos, como en los juegos viejos (estados de carga) */
+.parpadeo {
+  font-family: var(--fuente-pixel);
+  animation: parpadeo 1s steps(2, jump-none) infinite;
+}
+
+@keyframes parpadeo {
+  to {
+    opacity: 0.3;
+  }
 }
 
 /* Formularios: una columna, etiqueta arriba, error debajo del campo */
@@ -204,8 +271,7 @@ select {
   min-height: 2.75rem;
   padding: var(--espacio-2) var(--espacio-3);
   border: var(--borde-grosor) solid var(--color-borde);
-  border-radius: var(--radio);
-  background-color: var(--color-superficie);
+  background-color: var(--color-fondo);
   font-size: var(--texto-base); /* 16 px: evita el zoom automático del iPhone */
 }
 
@@ -214,11 +280,27 @@ select {
   border-color: var(--color-error);
 }
 
+.campo input[type='file'] {
+  padding: var(--espacio-2);
+  cursor: pointer;
+}
+
 .campo-error {
   margin: 0;
   color: var(--color-error);
   font-size: var(--texto-chico);
   font-weight: 700;
+}
+
+.campo-ayuda {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.opcional {
+  color: var(--color-texto-suave);
+  font-weight: 400;
 }
 
 /* Error general (lo que responde el servidor), arriba del botón */
@@ -236,25 +318,7 @@ select {
   text-align: center;
 }
 
-.campo-ayuda {
-  margin: 0;
-  color: var(--color-texto-suave);
-  font-size: var(--texto-chico);
-}
-
-.opcional {
-  color: var(--color-texto-suave);
-  font-weight: 400;
-}
-
-.campo input[type='file'] {
-  padding: var(--espacio-2);
-  cursor: pointer;
-}
-
-/* Botón secundario (cancelar, volver): pesa menos que la acción principal */
-.boton-secundario {
-  border-color: var(--color-borde);
-  background-color: transparent;
-  color: var(--color-texto);
+/* Formularios de login y registro dentro de un panel */
+.pantalla-auth .formulario.panel {
+  padding: var(--espacio-4);
 }

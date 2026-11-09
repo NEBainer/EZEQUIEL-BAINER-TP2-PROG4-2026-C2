@@ -1,5 +1,11 @@
 <div class="encabezado">
   <h1>Publicaciones</h1>
+  @if (!publicando()) {
+    <button class="boton publicar" type="button" appChispas (click)="publicando.set(true)">Publicar</button>
+  }
+</div>
+
+<div class="controles">
   <div class="orden">
     <label for="orden">Ordenar por</label>
     <select id="orden" [value]="orden()" (change)="cambiarOrden($event)">
@@ -13,8 +19,6 @@
   <div class="nueva">
     <app-nueva-publicacion (publicada)="alPublicar()" (cancelar)="publicando.set(false)" />
   </div>
-} @else {
-  <button class="boton boton-ancho publicar" type="button" (click)="publicando.set(true)">Publicar</button>
 }
 
 <!-- Error de una acción puntual (me gusta o eliminar): la lista sigue visible -->
@@ -23,7 +27,7 @@
 }
 
 @if (cargando()) {
-  <p class="estado" role="status">Cargando publicaciones…</p>
+  <p class="estado parpadeo" role="status">Cargando publicaciones…</p>
 } @else if (error()) {
   <div class="estado">
     <p class="aviso-error" role="alert">{{ error() }}</p>
