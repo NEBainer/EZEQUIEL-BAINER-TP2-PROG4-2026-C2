@@ -95,6 +95,12 @@
   padding: var(--espacio-2) var(--espacio-4) 0;
 }
 
+.total-me-gusta {
+  margin: 0;
+  padding: var(--espacio-2) 0;
+  font-weight: 700;
+}
+
 .me-gusta,
 .eliminar {
   min-height: 2.75rem; /* área tocable de 44 px */

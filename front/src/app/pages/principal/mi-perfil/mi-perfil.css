@@ -1,0 +1,105 @@
+h1 {
+  font-family: var(--fuente-pixel);
+  font-size: var(--texto-titulo);
+  font-weight: 400;
+}
+
+h2 {
+  margin-top: var(--espacio-8);
+  font-size: var(--texto-grande);
+}
+
+/* Celular: la foto arriba de los datos */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4);
+  border: var(--borde-grosor) solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.foto {
+  flex: none;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.foto-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-destacar);
+  color: var(--color-sobre-destacar);
+  font-family: var(--fuente-pixel);
+  font-size: 3rem;
+}
+
+.datos {
+  width: 100%;
+  min-width: 0;
+}
+
+.nombre-usuario {
+  margin: 0;
+  font-size: var(--texto-grande);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.descripcion {
+  margin: var(--espacio-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0 0;
+}
+
+dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil::first-letter {
+  text-transform: uppercase;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-6);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-6) 0;
+  text-align: center;
+}
+
+.estado p {
+  margin: 0;
+}
+
+/* Compu: la foto al lado de los datos */
+@media (min-width: 768px) {
+  .tarjeta {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}

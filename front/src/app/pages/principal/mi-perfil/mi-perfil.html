@@ -1,2 +1,65 @@
 <h1>Mi perfil</h1>
-<!-- Los datos del usuario y sus publicaciones llegan en el sprint 2 -->
+
+@if (usuario(); as usuario) {
+  <section class="tarjeta">
+    @if (usuario.imagenPerfil; as foto) {
+      <img class="foto" [src]="foto" [alt]="'Foto de perfil de ' + usuario.nombreUsuario" />
+    } @else {
+      <span class="foto foto-inicial" aria-hidden="true">{{ inicial() }}</span>
+    }
+
+    <div class="datos">
+      <p class="nombre-usuario">{{ usuario.nombreUsuario }}</p>
+      @if (usuario.descripcion) {
+        <p class="descripcion">{{ usuario.descripcion }}</p>
+      }
+
+      <dl>
+        <div>
+          <dt>Nombre</dt>
+          <dd>{{ usuario.nombre }} {{ usuario.apellido }}</dd>
+        </div>
+        <div>
+          <dt>Correo</dt>
+          <dd>{{ usuario.correo }}</dd>
+        </div>
+        <div>
+          <dt>Fecha de nacimiento</dt>
+          <!-- En UTC porque se guarda a medianoche UTC: con la hora local mostraría un día antes -->
+          <dd>{{ usuario.fechaNacimiento | date: 'dd/MM/yyyy' : 'UTC' }}</dd>
+        </div>
+        <div>
+          <dt>Perfil</dt>
+          <dd class="perfil">{{ usuario.perfil }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <h2>Mis últimas publicaciones</h2>
+
+  @if (cargando()) {
+    <p class="estado" role="status">Cargando tus publicaciones…</p>
+  } @else if (error()) {
+    <div class="estado">
+      <p class="aviso-error" role="alert">{{ error() }}</p>
+      <button class="boton" type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <div class="lista">
+      @for (publicacion of publicaciones(); track publicacion._id) {
+        <app-publicacion [publicacion]="publicacion" [soloLectura]="true" />
+      } @empty {
+        <div class="estado">
+          <p>Todavía no publicaste nada.</p>
+          <a class="boton" routerLink="/publicaciones">Ir a publicar</a>
+        </div>
+      }
+    </div>
+  }
+} @else {
+  <div class="estado">
+    <p>Iniciá sesión para ver tu perfil.</p>
+    <a class="boton" routerLink="/auth/login">Iniciar sesión</a>
+  </div>
+}

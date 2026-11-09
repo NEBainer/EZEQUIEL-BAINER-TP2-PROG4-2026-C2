@@ -25,21 +25,25 @@
     }
 
     <footer class="acciones">
-      <button
-        class="me-gusta"
-        type="button"
-        [class.activo]="dioLike()"
-        [attr.aria-pressed]="dioLike()"
-        [disabled]="likeEnCurso()"
-        (click)="alternarLike.emit()"
-      >
-        <span aria-hidden="true">♥</span>
-        Me gusta
-        <span class="cantidad">{{ publicacion().cantidadLikes }}</span>
-      </button>
+      @if (soloLectura()) {
+        <p class="total-me-gusta"><span aria-hidden="true">♥</span> {{ publicacion().cantidadLikes }} me gusta</p>
+      } @else {
+        <button
+          class="me-gusta"
+          type="button"
+          [class.activo]="dioLike()"
+          [attr.aria-pressed]="dioLike()"
+          [disabled]="likeEnCurso()"
+          (click)="alternarLike.emit()"
+        >
+          <span aria-hidden="true">♥</span>
+          Me gusta
+          <span class="cantidad">{{ publicacion().cantidadLikes }}</span>
+        </button>
 
-      @if (puedeEliminar()) {
-        <button class="eliminar" type="button" (click)="eliminar.emit()">Eliminar</button>
+        @if (puedeEliminar()) {
+          <button class="eliminar" type="button" (click)="eliminar.emit()">Eliminar</button>
+        }
       }
     </footer>
   </div>

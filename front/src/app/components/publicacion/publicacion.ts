@@ -15,6 +15,7 @@ export class Publicacion {
   dioLike = input(false);
   puedeEliminar = input(false);
   likeEnCurso = input(false);
+  soloLectura = input(false); // true = muestra los me gusta sin botones (ej.: Mi Perfil)
 
   // Avisos que salen
   alternarLike = output<void>();
