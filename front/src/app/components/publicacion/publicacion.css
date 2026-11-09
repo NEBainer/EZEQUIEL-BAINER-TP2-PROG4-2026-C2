@@ -1,0 +1,139 @@
+/*
+ * Cartucho: esquinas superiores cortadas.
+ * El borde es el fondo de .cartucho, que asoma alrededor de .interior
+ * (un border común se cortaría en las esquinas).
+ */
+.cartucho,
+.interior {
+  clip-path: polygon(
+    var(--corte-cartucho) 0,
+    calc(100% - var(--corte-cartucho)) 0,
+    100% var(--corte-cartucho),
+    100% 100%,
+    0 100%,
+    0 var(--corte-cartucho)
+  );
+}
+
+.cartucho {
+  padding: var(--borde-grosor);
+  background-color: var(--color-borde);
+}
+
+.interior {
+  padding-bottom: var(--espacio-2);
+  background-color: var(--color-superficie);
+}
+
+.etiqueta {
+  height: var(--espacio-3);
+  background-color: var(--color-marca);
+}
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4) var(--espacio-4) 0;
+}
+
+.avatar {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.avatar-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-destacar);
+  color: var(--color-sobre-destacar);
+  font-family: var(--fuente-pixel);
+  font-size: var(--texto-grande);
+}
+
+.nombre {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fecha {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.titulo {
+  margin: var(--espacio-3) var(--espacio-4) var(--espacio-1);
+  font-size: var(--texto-grande);
+  overflow-wrap: anywhere;
+}
+
+/* Respeta los saltos de línea y no deja que un texto largo rompa el cartucho */
+.mensaje {
+  margin: 0 var(--espacio-4) var(--espacio-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* La imagen se ve entera, sin recortes */
+.imagen {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: contain;
+  background-color: var(--color-fondo);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-4) 0;
+}
+
+.me-gusta,
+.eliminar {
+  min-height: 2.75rem; /* área tocable de 44 px */
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.me-gusta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  border: var(--borde-grosor) solid var(--color-borde);
+  background-color: transparent;
+}
+
+.me-gusta:hover {
+  border-color: var(--color-accion);
+}
+
+.me-gusta:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* Ya le dio me gusta: no depende solo del color, también cambia el relleno */
+.me-gusta.activo {
+  border-color: var(--color-destacar);
+  background-color: var(--color-destacar);
+  color: var(--color-sobre-destacar);
+}
+
+.eliminar {
+  border: none;
+  background: none;
+  color: var(--color-error);
+}
+
+.eliminar:hover {
+  text-decoration: underline;
+}

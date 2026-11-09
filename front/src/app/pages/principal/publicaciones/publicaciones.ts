@@ -1,9 +1,170 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { Modal } from '../../../components/modal/modal';
+import { Publicacion } from '../../../components/publicacion/publicacion';
+import { Publicacion as DatosPublicacion } from '../../../interfaces/publicacion';
+import { Auth } from '../../../services/auth';
+import { Publicaciones as PublicacionesService } from '../../../services/publicaciones';
+
+const POR_PAGINA = 10;
 
 @Component({
-  imports: [],
+  imports: [Modal, Publicacion, RouterLink],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',
 })
-export class Publicaciones {}
+export class Publicaciones implements OnInit, OnDestroy {
+  private servicio = inject(PublicacionesService);
+  private auth = inject(Auth);
+  private suscripcion?: Subscription;
+
+  publicaciones = signal<DatosPublicacion[]>([]);
+  total = signal(0);
+  orden = signal<'fecha' | 'likes'>('fecha');
+  pagina = signal(1);
+
+  // Estados de la pantalla
+  cargando = signal(true);
+  error = signal('');
+  sesionVencida = signal(false);
+  errorAccion = signal('');
+  likesEnCurso = signal<string[]>([]);
+
+  // La publicación que espera confirmación para eliminarse (null = modal cerrado)
+  aEliminar = signal<DatosPublicacion | null>(null);
+
+  totalPaginas = computed(() => Math.max(1, Math.ceil(this.total() / POR_PAGINA)));
+  private usuarioId = computed(() => this.auth.usuarioActual()?._id);
+
+  ngOnInit() {
+    this.cargar();
+  }
+
+  ngOnDestroy() {
+    this.suscripcion?.unsubscribe();
+  }
+
+  cargar() {
+    // Si había una carga en curso se cancela, para que una respuesta vieja no pise a la nueva
+    this.suscripcion?.unsubscribe();
+    this.cargando.set(true);
+    this.error.set('');
+    this.sesionVencida.set(false);
+
+    this.suscripcion = this.servicio
+      .listar({
+        orden: this.orden(),
+        offset: (this.pagina() - 1) * POR_PAGINA,
+        limit: POR_PAGINA,
+      })
+      .subscribe({
+        next: (respuesta) => {
+          // Si se eliminó la última de la página, vuelve a la anterior
+          if (respuesta.publicaciones.length === 0 && this.pagina() > 1) {
+            this.pagina.update((pagina) => pagina - 1);
+            this.cargar();
+            return;
+          }
+          this.publicaciones.set(respuesta.publicaciones);
+          this.total.set(respuesta.total);
+          this.cargando.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.cargando.set(false);
+          this.sesionVencida.set(error.status === 401);
+          this.error.set(this.mensajeDeError(error, 'No se pudieron cargar las publicaciones.'));
+        },
+      });
+  }
+
+  cambiarOrden(evento: Event) {
+    this.orden.set((evento.target as HTMLSelectElement).value as 'fecha' | 'likes');
+    this.pagina.set(1);
+    this.cargar();
+  }
+
+  irAPagina(pagina: number) {
+    this.pagina.set(pagina);
+    this.cargar();
+    window.scrollTo({ top: 0 });
+  }
+
+  dioLike(publicacion: DatosPublicacion) {
+    const id = this.usuarioId();
+    return id !== undefined && publicacion.likes.includes(id);
+  }
+
+  esMia(publicacion: DatosPublicacion) {
+    return publicacion.autor._id === this.usuarioId();
+  }
+
+  likeEnCurso(publicacion: DatosPublicacion) {
+    return this.likesEnCurso().includes(publicacion._id);
+  }
+
+  // La publicación avisa que tocaron "Me gusta"; acá se decide qué hacer
+  alternarLike(publicacion: DatosPublicacion) {
+    const id = this.usuarioId();
+    if (!id || this.likeEnCurso(publicacion)) {
+      return;
+    }
+
+    const yaDioLike = this.dioLike(publicacion);
+    const peticion = yaDioLike
+      ? this.servicio.quitarLike(publicacion._id)
+      : this.servicio.darLike(publicacion._id);
+
+    this.errorAccion.set('');
+    this.likesEnCurso.update((ids) => [...ids, publicacion._id]);
+
+    peticion.subscribe({
+      next: ({ cantidadLikes }) => {
+        const likes = yaDioLike
+          ? publicacion.likes.filter((like) => like !== id)
+          : [...publicacion.likes, id];
+        // Nueva referencia del array y del objeto, para que Angular detecte el cambio
+        this.publicaciones.update((lista) =>
+          lista.map((p) => (p._id === publicacion._id ? { ...p, likes, cantidadLikes } : p)),
+        );
+        this.terminarLike(publicacion._id);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.errorAccion.set(this.mensajeDeError(error, 'No se pudo actualizar el me gusta.'));
+        this.terminarLike(publicacion._id);
+      },
+    });
+  }
+
+  confirmarEliminar() {
+    const publicacion = this.aEliminar();
+    if (!publicacion) {
+      return;
+    }
+
+    this.errorAccion.set('');
+    this.aEliminar.set(null);
+    this.servicio.eliminar(publicacion._id).subscribe({
+      next: () => this.cargar(),
+      error: (error: HttpErrorResponse) => {
+        this.errorAccion.set(this.mensajeDeError(error, 'No se pudo eliminar la publicación.'));
+      },
+    });
+  }
+
+  private terminarLike(idPublicacion: string) {
+    this.likesEnCurso.update((ids) => ids.filter((id) => id !== idPublicacion));
+  }
+
+  private mensajeDeError(error: HttpErrorResponse, mensajeGeneral: string) {
+    if (error.status === 0) {
+      return 'No se pudo conectar con el servidor. Probá de nuevo en unos minutos.';
+    }
+    if (error.status === 401) {
+      return 'Tu sesión venció. Iniciá sesión de nuevo.';
+    }
+    return mensajeGeneral;
+  }
+}

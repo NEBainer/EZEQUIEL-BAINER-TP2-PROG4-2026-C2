@@ -1,2 +1,69 @@
-<h1>Publicaciones</h1>
-<!-- El listado de publicaciones llega en el sprint 2 -->
+<div class="encabezado">
+  <h1>Publicaciones</h1>
+  <div class="orden">
+    <label for="orden">Ordenar por</label>
+    <select id="orden" [value]="orden()" (change)="cambiarOrden($event)">
+      <option value="fecha">Más nuevas</option>
+      <option value="likes">Más me gusta</option>
+    </select>
+  </div>
+</div>
+
+<!-- Error de una acción puntual (me gusta o eliminar): la lista sigue visible -->
+@if (errorAccion()) {
+  <p class="aviso-error" role="alert">{{ errorAccion() }}</p>
+}
+
+@if (cargando()) {
+  <p class="estado" role="status">Cargando publicaciones…</p>
+} @else if (error()) {
+  <div class="estado">
+    <p class="aviso-error" role="alert">{{ error() }}</p>
+    @if (sesionVencida()) {
+      <a class="boton" routerLink="/auth/login">Iniciar sesión</a>
+    } @else {
+      <button class="boton" type="button" (click)="cargar()">Reintentar</button>
+    }
+  </div>
+} @else {
+  <div class="lista">
+    <!-- Cada cartucho recibe sus datos y avisa lo que tocaron; la página resuelve -->
+    @for (publicacion of publicaciones(); track publicacion._id) {
+      <app-publicacion
+        [publicacion]="publicacion"
+        [dioLike]="dioLike(publicacion)"
+        [puedeEliminar]="esMia(publicacion)"
+        [likeEnCurso]="likeEnCurso(publicacion)"
+        (alternarLike)="alternarLike(publicacion)"
+        (eliminar)="aEliminar.set(publicacion)"
+      />
+    } @empty {
+      <p class="estado">Todavía no hay publicaciones.</p>
+    }
+  </div>
+
+  @if (totalPaginas() > 1) {
+    <nav class="paginacion" aria-label="Páginas de publicaciones">
+      <button class="boton boton-secundario" type="button" [disabled]="pagina() === 1" (click)="irAPagina(pagina() - 1)">
+        Anterior
+      </button>
+      <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
+      <button class="boton boton-secundario" type="button" [disabled]="pagina() === totalPaginas()" (click)="irAPagina(pagina() + 1)">
+        Siguiente
+      </button>
+    </nav>
+  }
+}
+
+<!-- Eliminar es irreversible para el usuario: se confirma antes -->
+@if (aEliminar(); as publicacion) {
+  <app-modal
+    titulo="¿Eliminar esta publicación?"
+    textoConfirmar="Eliminar"
+    textoCancelar="Cancelar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="aEliminar.set(null)"
+  >
+    <p>Vas a eliminar «{{ publicacion.titulo }}». Esta acción no se puede deshacer.</p>
+  </app-modal>
+}
