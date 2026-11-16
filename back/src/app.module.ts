@@ -7,6 +7,7 @@ import { UsuariosModule } from './usuarios/usuarios.module.js';
 import { PublicacionesModule } from './publicaciones/publicaciones.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ImagenesModule } from './imagenes/imagenes.module.js';
+import { ComentariosModule } from './comentarios/comentarios.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ImagenesModule } from './imagenes/imagenes.module.js';
     PublicacionesModule,
     AuthModule,
     ImagenesModule,
+    ComentariosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

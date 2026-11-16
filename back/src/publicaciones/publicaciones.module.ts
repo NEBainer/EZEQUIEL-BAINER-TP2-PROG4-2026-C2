@@ -19,5 +19,7 @@ import { ImagenesModule } from '../imagenes/imagenes.module.js';
   ],
   controllers: [PublicacionesController],
   providers: [PublicacionesService],
+  // Se comparte para que comentarios pueda verificar que la publicación existe
+  exports: [PublicacionesService],
 })
 export class PublicacionesModule {}

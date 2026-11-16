@@ -101,8 +101,8 @@ export class PublicacionesService {
     return { cantidadLikes: publicacion.cantidadLikes };
   }
 
-  // Para quien la pide, una publicación dada de baja no existe
-  private async buscarActiva(id: string) {
+  // Una publicación dada de baja no existe para quien la pide. También la usan los comentarios.
+  async buscarActiva(id: string) {
     const publicacion = await this.publicacionModel.findOne({ _id: id, activa: true });
     if (!publicacion) {
       throw new NotFoundException('La publicación no existe');
