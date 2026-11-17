@@ -33,6 +33,9 @@ export class Login {
   cargando = signal(false);
   errorServidor = signal('');
 
+  // Aviso que deja el interceptor cuando la sesión venció
+  aviso = this.auth.avisoSesion;
+
   enviar() {
     // Si falta algo, se muestran los errores de todos los campos en vez de enviar
     if (this.formulario.invalid) {
@@ -42,6 +45,7 @@ export class Login {
 
     this.cargando.set(true);
     this.errorServidor.set('');
+    this.aviso.set('');
 
     // La petición termina sola al recibir la respuesta: no hace falta desuscribirse
     this.auth.login(this.formulario.getRawValue()).subscribe({

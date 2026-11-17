@@ -2,6 +2,10 @@
   <app-logo [tamano]="64" />
   <h1>Iniciar sesión</h1>
 
+  @if (aviso()) {
+    <p class="aviso-sesion" role="status">{{ aviso() }}</p>
+  }
+
   <form class="formulario panel" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
     <div class="campo">
       <label for="correoOUsuario">Correo o nombre de usuario</label>

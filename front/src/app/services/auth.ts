@@ -18,6 +18,9 @@ export class Auth {
   // Quién inició sesión. Arranca con lo guardado para no perder la sesión al recargar la página.
   usuarioActual = signal<Usuario | null>(this.leerUsuarioGuardado());
 
+  // Mensaje que el interceptor le deja al login cuando la sesión venció (vacío = no hay aviso)
+  avisoSesion = signal('');
+
   // Responde 200 con el usuario y su token, o 401 si los datos no coinciden
   login(datos: DatosLogin) {
     return this.http
