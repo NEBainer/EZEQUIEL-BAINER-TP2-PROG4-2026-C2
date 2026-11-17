@@ -18,6 +18,10 @@ export class Auth {
   // Quién inició sesión. Arranca con lo guardado para no perder la sesión al recargar la página.
   usuarioActual = signal<Usuario | null>(this.leerUsuarioGuardado());
 
+  // true cuando el back ya confirmó el token en esta visita (login, registro o autorizar).
+  // Así se valida una sola vez al abrir la app y no en cada cambio de pantalla.
+  sesionValidada = signal(false);
+
   // Mensaje que el interceptor le deja al login cuando la sesión venció (vacío = no hay aviso)
   avisoSesion = signal('');
 
@@ -36,10 +40,22 @@ export class Auth {
       .pipe(tap((respuesta) => this.guardarSesion(respuesta)));
   }
 
+  // Pregunta al back si el token guardado sigue valiendo. 200 con los datos actuales o 401.
+  autorizar() {
+    return this.http.post<Usuario>(`${this.apiUrl}/autorizar`, {}).pipe(
+      tap((usuario) => {
+        localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+        this.usuarioActual.set(usuario);
+        this.sesionValidada.set(true);
+      }),
+    );
+  }
+
   cerrarSesion() {
     localStorage.removeItem(CLAVE_TOKEN);
     localStorage.removeItem(CLAVE_USUARIO);
     this.usuarioActual.set(null);
+    this.sesionValidada.set(false);
   }
 
   // El token lo lee el interceptor para mandarlo en cada petición
@@ -51,6 +67,7 @@ export class Auth {
     localStorage.setItem(CLAVE_TOKEN, respuesta.token);
     localStorage.setItem(CLAVE_USUARIO, JSON.stringify(respuesta.usuario));
     this.usuarioActual.set(respuesta.usuario);
+    this.sesionValidada.set(true);
   }
 
   private leerUsuarioGuardado(): Usuario | null {
