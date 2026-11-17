@@ -39,6 +39,11 @@ export class UsuariosService {
     return this.quitarContrasena(usuarioGuardado);
   }
 
+  // Para autorizar: el usuario del token, con sus datos actuales (o null si ya no existe)
+  async buscarPorId(id: string) {
+    return this.usuarioModel.findById(id);
+  }
+
   // Para el login: busca primero por correo y, si no encuentra, por nombre de usuario.
   // Devuelve el documento completo (con el hash) porque el login lo necesita para comparar.
   async buscarPorCorreoOUsuario(correoOUsuario: string) {

@@ -6,6 +6,7 @@ import { IniciarSesionDto } from './dto/iniciar-sesion.dto.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
 import { CrearUsuarioDto } from '../usuarios/dto/crear-usuario.dto.js';
+import type { PayloadToken } from './token.guard.js';
 
 @Injectable()
 export class AuthService {
@@ -45,15 +46,37 @@ export class AuthService {
     return { usuario: usuarioSinContrasena, token: this.generarToken(usuarioSinContrasena) };
   }
 
+  // El guard ya verificó el token. Se devuelven los datos ACTUALES del usuario (por si cambió algo).
+  async autorizar(datosToken: PayloadToken) {
+    const usuario = await this.usuariosService.buscarPorId(datosToken.id);
+    if (!usuario) {
+      throw new UnauthorizedException('La sesión ya no es válida');
+    }
+    return this.usuariosService.quitarContrasena(usuario);
+  }
+
+  // El guard ya verificó que el token sigue vigente: se entrega uno nuevo con los mismos datos y 15 minutos más
+  refrescar(datosToken: PayloadToken) {
+    return { token: this.firmar(datosToken) };
+  }
+
   private generarToken(usuario: { _id: Types.ObjectId; nombreUsuario: string; perfil: string }) {
+    return this.firmar({
+      id: usuario._id.toString(),
+      nombreUsuario: usuario.nombreUsuario,
+      perfil: usuario.perfil,
+    });
+  }
+
+  private firmar(datos: PayloadToken) {
     // JWT trabaja con fechas en segundos, no en milisegundos
     const ahora = Math.floor(Date.now() / 1000);
 
     // El contenido del token se puede leer: solo datos necesarios y nunca la contraseña
     const payload = {
-      id: usuario._id.toString(),
-      nombreUsuario: usuario.nombreUsuario,
-      perfil: usuario.perfil,
+      id: datos.id,
+      nombreUsuario: datos.nombreUsuario,
+      perfil: datos.perfil,
       iat: ahora,
       exp: ahora + 60 * 15, // vence a los 15 minutos
     };
