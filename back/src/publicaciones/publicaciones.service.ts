@@ -54,8 +54,10 @@ export class PublicacionesService {
     return { publicaciones, total };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} publicacion`;
+  // Una sola publicación (página de detalle), con los datos públicos de su autor
+  async obtener(id: string) {
+    const publicacion = await this.buscarActiva(id);
+    return publicacion.populate('autor', 'nombreUsuario imagenPerfil');
   }
 
   // Baja lógica: solo el autor o un administrador pueden eliminarla

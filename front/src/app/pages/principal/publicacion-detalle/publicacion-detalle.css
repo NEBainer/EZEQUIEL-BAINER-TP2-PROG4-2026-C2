@@ -1,0 +1,25 @@
+.volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* área tocable de 44 px */
+  margin-bottom: var(--espacio-4);
+  font-weight: 700;
+}
+
+.aviso-error {
+  margin-bottom: var(--espacio-4);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-6) 0;
+  text-align: center;
+}
+
+.estado h1,
+.estado p {
+  margin: 0;
+}

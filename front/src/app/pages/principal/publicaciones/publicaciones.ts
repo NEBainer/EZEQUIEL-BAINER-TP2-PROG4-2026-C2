@@ -123,22 +123,15 @@ export class Publicaciones implements OnInit, OnDestroy {
       return;
     }
 
-    const yaDioLike = this.dioLike(publicacion);
-    const peticion = yaDioLike
-      ? this.servicio.quitarLike(publicacion._id)
-      : this.servicio.darLike(publicacion._id);
-
     this.errorAccion.set('');
     this.likesEnCurso.update((ids) => [...ids, publicacion._id]);
 
-    peticion.subscribe({
-      next: ({ cantidadLikes }) => {
-        const likes = yaDioLike
-          ? publicacion.likes.filter((like) => like !== id)
-          : [...publicacion.likes, id];
-        // Nueva referencia del array y del objeto, para que Angular detecte el cambio
+    // El servicio decide si da o quita el me gusta y devuelve la publicación actualizada
+    this.servicio.alternarLike(publicacion, id).subscribe({
+      next: (actualizada) => {
+        // Nueva referencia del array, para que Angular detecte el cambio
         this.publicaciones.update((lista) =>
-          lista.map((p) => (p._id === publicacion._id ? { ...p, likes, cantidadLikes } : p)),
+          lista.map((p) => (p._id === actualizada._id ? actualizada : p)),
         );
         this.terminarLike(publicacion._id);
       },

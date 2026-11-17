@@ -1,0 +1,43 @@
+<a class="volver" routerLink="/publicaciones">← Volver a publicaciones</a>
+
+@if (errorAccion()) {
+  <p class="aviso-error" role="alert">{{ errorAccion() }}</p>
+}
+
+@if (cargando()) {
+  <p class="estado parpadeo" role="status">Cargando publicación…</p>
+} @else if (noExiste()) {
+  <div class="estado">
+    <h1>Esta publicación no existe</h1>
+    <p>Puede que la hayan eliminado.</p>
+    <a class="boton" routerLink="/publicaciones">Ver publicaciones</a>
+  </div>
+} @else if (error()) {
+  <div class="estado">
+    <p class="aviso-error" role="alert">{{ error() }}</p>
+    <button class="boton" type="button" (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (publicacion(); as publicacion) {
+  <app-publicacion
+    [publicacion]="publicacion"
+    [dioLike]="dioLike()"
+    [puedeEliminar]="esMia()"
+    [likeEnCurso]="likeEnCurso()"
+    (alternarLike)="alternarLike()"
+    (eliminar)="confirmandoEliminar.set(true)"
+  />
+
+  <!-- Acá van los comentarios (parte B) -->
+}
+
+@if (confirmandoEliminar() && publicacion(); as publicacion) {
+  <app-modal
+    titulo="¿Eliminar esta publicación?"
+    textoConfirmar="Eliminar"
+    textoCancelar="Cancelar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="confirmandoEliminar.set(false)"
+  >
+    <p>Vas a eliminar «{{ publicacion.titulo }}». Esta acción no se puede deshacer.</p>
+  </app-modal>
+}

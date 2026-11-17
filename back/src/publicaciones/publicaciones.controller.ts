@@ -44,8 +44,8 @@ export class PublicacionesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.publicacionesService.findOne(+id);
+  obtener(@Param() params: IdPublicacionDto) {
+    return this.publicacionesService.obtener(params.id);
   }
 
   @Delete(':id')

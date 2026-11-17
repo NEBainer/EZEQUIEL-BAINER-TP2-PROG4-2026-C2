@@ -40,6 +40,16 @@
   overflow-wrap: anywhere;
 }
 
+/* El título lleva al detalle de la publicación */
+.titulo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titulo a:hover {
+  text-decoration: underline;
+}
+
 /* Respeta los saltos de línea y no deja que un texto largo rompa la tarjeta */
 .mensaje {
   margin: 0 var(--espacio-4) var(--espacio-3);

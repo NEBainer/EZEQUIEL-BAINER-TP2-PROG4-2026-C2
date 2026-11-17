@@ -1,5 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   FiltrosPublicaciones,
@@ -23,6 +24,27 @@ export class Publicaciones {
       params = params.set('autor', filtros.autor);
     }
     return this.http.get<RespuestaPublicaciones>(this.apiUrl, { params });
+  }
+
+  obtener(id: string) {
+    return this.http.get<Publicacion>(`${this.apiUrl}/${id}`);
+  }
+
+  // Da o quita el me gusta según corresponda y devuelve la publicación ya actualizada.
+  // Siempre un objeto nuevo (nueva referencia), para que los signals detecten el cambio.
+  alternarLike(publicacion: Publicacion, usuarioId: string) {
+    const yaDioLike = publicacion.likes.includes(usuarioId);
+    const peticion = yaDioLike ? this.quitarLike(publicacion._id) : this.darLike(publicacion._id);
+
+    return peticion.pipe(
+      map(({ cantidadLikes }) => ({
+        ...publicacion,
+        cantidadLikes,
+        likes: yaDioLike
+          ? publicacion.likes.filter((like) => like !== usuarioId)
+          : [...publicacion.likes, usuarioId],
+      })),
+    );
   }
 
   // FormData porque puede llevar una imagen (D-08)

@@ -1,12 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Publicacion as DatosPublicacion } from '../../interfaces/publicacion';
 import { Sonidos } from '../../services/sonidos';
 import { Corazon } from '../corazon/corazon';
 
 // Cada publicación es un componente. Muestra y avisa: la página decide qué hacer.
 @Component({
-  imports: [Corazon, DatePipe],
+  imports: [Corazon, DatePipe, RouterLink],
   selector: 'app-publicacion',
   styleUrl: './publicacion.css',
   templateUrl: './publicacion.html',

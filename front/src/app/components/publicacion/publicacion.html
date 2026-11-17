@@ -13,7 +13,9 @@
     </div>
   </header>
 
-  <h2 class="titulo">{{ publicacion().titulo }}</h2>
+  <h2 class="titulo">
+    <a [routerLink]="['/publicaciones', publicacion()._id]">{{ publicacion().titulo }}</a>
+  </h2>
   <p class="mensaje">{{ publicacion().mensaje }}</p>
 
   @if (publicacion().imagen; as imagen) {
