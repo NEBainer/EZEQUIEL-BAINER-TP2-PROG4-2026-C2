@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { Comentarios } from '../../../components/comentarios/comentarios';
 import { Publicacion } from '../../../components/publicacion/publicacion';
 import { Publicacion as DatosPublicacion } from '../../../interfaces/publicacion';
 import { Auth } from '../../../services/auth';
@@ -10,7 +11,7 @@ import { Publicaciones as PublicacionesService } from '../../../services/publica
 const CANTIDAD_ULTIMAS = 3;
 
 @Component({
-  imports: [DatePipe, Publicacion, RouterLink],
+  imports: [Comentarios, DatePipe, Publicacion, RouterLink],
   selector: 'app-mi-perfil',
   styleUrl: './mi-perfil.css',
   templateUrl: './mi-perfil.html',

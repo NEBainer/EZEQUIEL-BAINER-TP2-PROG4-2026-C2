@@ -48,7 +48,13 @@
   } @else {
     <div class="lista">
       @for (publicacion of publicaciones(); track publicacion._id) {
-        <app-publicacion [publicacion]="publicacion" [soloLectura]="true" />
+        <div class="item">
+          <app-publicacion [publicacion]="publicacion" [soloLectura]="true" />
+          <!-- Solo lectura: para comentar o editar está el detalle de la publicación -->
+          <div class="comentarios-perfil panel">
+            <app-comentarios [publicacionId]="publicacion._id" [conFormulario]="false" [porPagina]="3" />
+          </div>
+        </div>
       } @empty {
         <div class="estado">
           <p>Todavía no publicaste nada.</p>

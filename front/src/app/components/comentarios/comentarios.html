@@ -1,11 +1,11 @@
-<section class="comentarios" aria-labelledby="titulo-comentarios">
-  <h2 id="titulo-comentarios">Comentarios @if (!cargando() && total()) { <span class="cantidad">({{ total() }})</span> }</h2>
+<section class="comentarios" [attr.aria-labelledby]="'titulo-comentarios-' + publicacionId()">
+  <h2 [id]="'titulo-comentarios-' + publicacionId()">Comentarios @if (!cargando() && total()) { <span class="cantidad">({{ total() }})</span> }</h2>
 
   @if (conFormulario()) {
     <form class="nuevo" [formGroup]="formulario" (ngSubmit)="comentar()" novalidate>
-      <label class="sr-only" for="nuevo-comentario">Escribí un comentario</label>
+      <label class="sr-only" [for]="'nuevo-comentario-' + publicacionId()">Escribí un comentario</label>
       <textarea
-        id="nuevo-comentario"
+        [id]="'nuevo-comentario-' + publicacionId()"
         formControlName="mensaje"
         rows="2"
         placeholder="Escribí un comentario…"
