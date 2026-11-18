@@ -27,7 +27,9 @@
     (eliminar)="confirmandoEliminar.set(true)"
   />
 
-  <!-- Acá van los comentarios (parte B) -->
+  <div class="seccion-comentarios panel">
+    <app-comentarios [publicacionId]="publicacion._id" />
+  </div>
 }
 
 @if (confirmandoEliminar() && publicacion(); as publicacion) {

@@ -1,0 +1,48 @@
+<article class="comentario">
+  @if (comentario().autor.imagenPerfil; as foto) {
+    <img class="avatar" [src]="foto" alt="" width="36" height="36" />
+  } @else {
+    <span class="avatar avatar-inicial" aria-hidden="true">{{ inicial() }}</span>
+  }
+
+  <div class="cuerpo">
+    <header>
+      <span class="nombre">{{ comentario().autor.nombreUsuario }}</span>
+      <time class="fecha" [attr.datetime]="comentario().fecha">{{ comentario().fecha | date: 'dd/MM/yyyy HH:mm' }}</time>
+      @if (comentario().modificado) {
+        <span class="editado">(editado)</span>
+      }
+    </header>
+
+    @if (editando()) {
+      <div class="campo">
+        <label class="sr-only" [for]="'editar-' + comentario()._id">Editar comentario</label>
+        <textarea
+          [id]="'editar-' + comentario()._id"
+          [formControl]="texto"
+          rows="3"
+          [attr.aria-invalid]="texto.touched && texto.invalid"
+        ></textarea>
+        @if (texto.touched && texto.invalid) {
+          <p class="campo-error">
+            {{ texto.hasError('required') ? 'El comentario no puede quedar vacío.' : 'Máximo 500 caracteres.' }}
+          </p>
+        }
+        @if (error()) {
+          <p class="campo-error" role="alert">{{ error() }}</p>
+        }
+      </div>
+      <div class="acciones">
+        <button class="boton boton-secundario" type="button" (click)="editando.set(false)">Cancelar</button>
+        <button class="boton" type="button" [disabled]="guardando()" (click)="guardar()">
+          {{ guardando() ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    } @else {
+      <p class="mensaje">{{ comentario().mensaje }}</p>
+      @if (puedeEditar()) {
+        <button class="editar" type="button" (click)="empezarEdicion()">Editar</button>
+      }
+    }
+  </div>
+</article>

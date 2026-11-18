@@ -1,0 +1,58 @@
+<section class="comentarios" aria-labelledby="titulo-comentarios">
+  <h2 id="titulo-comentarios">Comentarios @if (!cargando() && total()) { <span class="cantidad">({{ total() }})</span> }</h2>
+
+  @if (conFormulario()) {
+    <form class="nuevo" [formGroup]="formulario" (ngSubmit)="comentar()" novalidate>
+      <label class="sr-only" for="nuevo-comentario">Escribí un comentario</label>
+      <textarea
+        id="nuevo-comentario"
+        formControlName="mensaje"
+        rows="2"
+        placeholder="Escribí un comentario…"
+        [attr.aria-invalid]="nuevo.touched && nuevo.invalid"
+      ></textarea>
+      @if (nuevo.touched && nuevo.invalid) {
+        <p class="campo-error">
+          {{ nuevo.hasError('required') ? 'Escribí algo antes de comentar.' : 'Máximo 500 caracteres.' }}
+        </p>
+      }
+      @if (errorEnvio()) {
+        <p class="campo-error" role="alert">{{ errorEnvio() }}</p>
+      }
+      <div class="acciones">
+        <button class="boton" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Comentando…' : 'Comentar' }}
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (cargando()) {
+    <p class="estado parpadeo" role="status">Cargando comentarios…</p>
+  } @else if (error() && comentarios().length === 0) {
+    <div class="estado">
+      <p class="aviso-error" role="alert">{{ error() }}</p>
+      <button class="boton" type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    @for (comentario of comentarios(); track comentario._id) {
+      <app-comentario
+        [comentario]="comentario"
+        [puedeEditar]="conFormulario() && esMio(comentario)"
+        (editado)="reemplazar($event)"
+      />
+    } @empty {
+      <p class="estado">Todavía no hay comentarios.@if (conFormulario()) { ¡Escribí el primero!}</p>
+    }
+
+    @if (error()) {
+      <p class="aviso-error" role="alert">{{ error() }}</p>
+    }
+
+    @if (hayMas()) {
+      <button class="boton boton-secundario cargar-mas" type="button" [disabled]="cargandoMas()" (click)="cargarMas()">
+        {{ cargandoMas() ? 'Cargando…' : 'Cargar más comentarios' }}
+      </button>
+    }
+  }
+</section>

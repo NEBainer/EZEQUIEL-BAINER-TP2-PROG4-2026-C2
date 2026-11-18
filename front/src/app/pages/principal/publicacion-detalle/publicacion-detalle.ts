@@ -2,15 +2,16 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { Comentarios } from '../../../components/comentarios/comentarios';
 import { Modal } from '../../../components/modal/modal';
 import { Publicacion } from '../../../components/publicacion/publicacion';
 import { Publicacion as DatosPublicacion } from '../../../interfaces/publicacion';
 import { Auth } from '../../../services/auth';
 import { Publicaciones as PublicacionesService } from '../../../services/publicaciones';
 
-// Una publicación sola, en grande (en la parte B suma sus comentarios)
+// Una publicación sola, con sus comentarios
 @Component({
-  imports: [Modal, Publicacion, RouterLink],
+  imports: [Comentarios, Modal, Publicacion, RouterLink],
   selector: 'app-publicacion-detalle',
   styleUrl: './publicacion-detalle.css',
   templateUrl: './publicacion-detalle.html',

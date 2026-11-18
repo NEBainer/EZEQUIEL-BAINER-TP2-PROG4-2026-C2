@@ -23,3 +23,8 @@
 .estado p {
   margin: 0;
 }
+
+.seccion-comentarios {
+  margin-top: var(--espacio-6);
+  padding: var(--espacio-4);
+}

@@ -1,0 +1,88 @@
+.comentario {
+  display: flex;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) 0;
+  border-bottom: var(--borde-grosor) solid var(--color-borde-suave);
+}
+
+.avatar {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  clip-path: var(--escalera);
+  object-fit: cover;
+}
+
+.avatar-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-destacar);
+  color: var(--color-sobre-destacar);
+  font-family: var(--fuente-pixel);
+}
+
+.cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-2);
+}
+
+.nombre {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fecha,
+.editado {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.mensaje {
+  margin: var(--espacio-1) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editar {
+  min-height: 2.75rem; /* área tocable de 44 px */
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accion);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.campo {
+  margin-top: var(--espacio-2);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
