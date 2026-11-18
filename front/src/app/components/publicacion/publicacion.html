@@ -19,7 +19,10 @@
   <p class="mensaje">{{ publicacion().mensaje }}</p>
 
   @if (publicacion().imagen; as imagen) {
-    <img class="imagen" [src]="imagen" [alt]="'Imagen de: ' + publicacion().titulo" loading="lazy" />
+    <!-- tabindex -1: con el teclado ya se llega por el título, que va al mismo lugar -->
+    <a class="enlace-imagen" [routerLink]="['/publicaciones', publicacion()._id]" tabindex="-1">
+      <img class="imagen" [src]="imagen" [alt]="'Imagen de: ' + publicacion().titulo" loading="lazy" />
+    </a>
   }
 
   <footer class="acciones">

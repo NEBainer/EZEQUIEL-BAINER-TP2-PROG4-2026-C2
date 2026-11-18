@@ -57,6 +57,12 @@
   overflow-wrap: anywhere;
 }
 
+/* La imagen también lleva al detalle */
+.enlace-imagen {
+  display: block;
+  cursor: pointer;
+}
+
 /* La imagen se ve entera, con un margen para que respire */
 .imagen {
   width: calc(100% - 2 * var(--espacio-4));
