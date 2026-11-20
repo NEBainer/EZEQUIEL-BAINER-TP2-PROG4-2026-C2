@@ -1,0 +1,30 @@
+:host {
+  display: inline-block;
+}
+
+/* Ocho cuadraditos en ronda; el giro avanza de a un cuadradito */
+.spinner {
+  position: relative;
+  width: var(--tamano);
+  height: var(--tamano);
+  animation: girar 800ms steps(8) infinite;
+}
+
+.spinner span {
+  --lado: calc(var(--tamano) * 0.18);
+  position: absolute;
+  top: calc(50% - var(--lado) / 2);
+  left: calc(50% - var(--lado) / 2);
+  width: var(--lado);
+  height: var(--lado);
+  background-color: var(--color-marca);
+  /* Cada uno en su lugar de la ronda, y cada vez más transparente: parece una estela */
+  transform: rotate(calc(var(--i) * 45deg)) translateY(calc(var(--tamano) * -0.4));
+  opacity: calc(1 - var(--i) * 0.11);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

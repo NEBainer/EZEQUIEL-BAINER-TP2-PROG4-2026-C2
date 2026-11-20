@@ -5,9 +5,10 @@ import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth';
 import { Logo } from '../../../components/logo/logo';
 import { Chispas } from '../../../directivas/chispas';
+import { Spinner } from '../../../components/spinner/spinner';
 
 @Component({
-  imports: [Chispas, Logo, ReactiveFormsModule, RouterLink],
+  imports: [Chispas, Logo, ReactiveFormsModule, RouterLink, Spinner],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

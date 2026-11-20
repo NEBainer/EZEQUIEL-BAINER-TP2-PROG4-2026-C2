@@ -1,0 +1,5 @@
+<div class="spinner" [style.--tamano.px]="tamano()" aria-hidden="true">
+  @for (cuadro of cuadros; track cuadro) {
+    <span [style.--i]="cuadro"></span>
+  }
+</div>

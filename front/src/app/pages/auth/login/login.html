@@ -54,6 +54,14 @@
     <button class="boton boton-ancho" type="submit" appChispas [disabled]="cargando()">
       {{ cargando() ? 'Ingresando…' : 'Iniciar sesión' }}
     </button>
+
+    <!-- Mientras espera la respuesta del back, una capa tapa el formulario: se ve que está trabajando y no se puede tocar nada -->
+    @if (cargando()) {
+      <div class="capa-cargando" role="status">
+        <app-spinner [tamano]="48" />
+        <p class="parpadeo">Ingresando…</p>
+      </div>
+    }
   </form>
 
   <p class="pie-auth">¿No tenés cuenta? <a routerLink="/auth/registro">Registrate</a></p>
