@@ -3,11 +3,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Logo } from '../../components/logo/logo';
+import { Spinner } from '../../components/spinner/spinner';
 import { Auth } from '../../services/auth';
 
 // Primera pantalla de la app: valida el token guardado contra el back antes de entrar
 @Component({
-  imports: [Logo],
+  imports: [Logo, Spinner],
   selector: 'app-cargando',
   styleUrl: './cargando.css',
   templateUrl: './cargando.html',
@@ -19,9 +20,6 @@ export class Cargando implements OnInit, OnDestroy {
   private suscripcion?: Subscription;
 
   error = signal('');
-
-  // Los 8 cuadraditos del spinner
-  cuadros = [0, 1, 2, 3, 4, 5, 6, 7];
 
   ngOnInit() {
     this.validar();

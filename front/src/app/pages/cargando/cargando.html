@@ -5,12 +5,7 @@
     <p class="aviso-error" role="alert">{{ error() }}</p>
     <button class="boton" type="button" (click)="validar()">Reintentar</button>
   } @else {
-    <!-- Spinner pixelado: gira a saltos, como los juegos viejos -->
-    <div class="spinner" aria-hidden="true">
-      @for (cuadro of cuadros; track cuadro) {
-        <span [style.--i]="cuadro"></span>
-      }
-    </div>
+    <app-spinner />
     <p class="parpadeo" role="status">Cargando…</p>
   }
 </main>
