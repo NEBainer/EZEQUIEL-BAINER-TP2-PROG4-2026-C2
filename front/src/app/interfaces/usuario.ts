@@ -12,6 +12,13 @@ export interface Usuario {
   activo: boolean;
 }
 
+// Datos que se pueden cambiar del propio perfil (mismos nombres que EditarPerfilDto del back)
+export interface DatosEditarPerfil {
+  nombre: string;
+  apellido: string;
+  descripcion: string;
+}
+
 // Datos que se mandan para iniciar sesión (mismos nombres que IniciarSesionDto del back)
 export interface DatosLogin {
   correoOUsuario: string;

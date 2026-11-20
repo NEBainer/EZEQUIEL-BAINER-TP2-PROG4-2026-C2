@@ -10,29 +10,102 @@
 
     <div class="datos">
       <p class="nombre-usuario">{{ usuario.nombreUsuario }}</p>
-      @if (usuario.descripcion) {
-        <p class="descripcion">{{ usuario.descripcion }}</p>
-      }
 
-      <dl>
-        <div>
-          <dt>Nombre</dt>
-          <dd>{{ usuario.nombre }} {{ usuario.apellido }}</dd>
+      <!-- Edición en el lugar: la tarjeta cambia a formulario (como al editar un comentario) -->
+      @if (editando()) {
+        <form class="formulario edicion" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+          <div class="campo">
+            <label for="editar-nombre">Nombre</label>
+            <input
+              id="editar-nombre"
+              type="text"
+              formControlName="nombre"
+              autocomplete="given-name"
+              [attr.aria-invalid]="formulario.controls.nombre.touched && formulario.controls.nombre.invalid"
+              aria-describedby="error-editar-nombre"
+            />
+            @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+              <p class="campo-error" id="error-editar-nombre">
+                {{ formulario.controls.nombre.hasError('required') ? 'El nombre no puede quedar vacío.' : 'Máximo 50 caracteres.' }}
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="editar-apellido">Apellido</label>
+            <input
+              id="editar-apellido"
+              type="text"
+              formControlName="apellido"
+              autocomplete="family-name"
+              [attr.aria-invalid]="formulario.controls.apellido.touched && formulario.controls.apellido.invalid"
+              aria-describedby="error-editar-apellido"
+            />
+            @if (formulario.controls.apellido.touched && formulario.controls.apellido.invalid) {
+              <p class="campo-error" id="error-editar-apellido">
+                {{ formulario.controls.apellido.hasError('required') ? 'El apellido no puede quedar vacío.' : 'Máximo 50 caracteres.' }}
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="editar-descripcion">Descripción <span class="opcional">(opcional)</span></label>
+            <textarea
+              id="editar-descripcion"
+              formControlName="descripcion"
+              rows="3"
+              [attr.aria-invalid]="formulario.controls.descripcion.touched && formulario.controls.descripcion.invalid"
+              aria-describedby="error-editar-descripcion"
+            ></textarea>
+            @if (formulario.controls.descripcion.touched && formulario.controls.descripcion.invalid) {
+              <p class="campo-error" id="error-editar-descripcion">Máximo 200 caracteres.</p>
+            }
+          </div>
+
+          @if (errorEdicion()) {
+            <p class="aviso-error" role="alert">{{ errorEdicion() }}</p>
+          }
+
+          <div class="acciones">
+            <button class="boton boton-secundario" type="button" (click)="cancelarEdicion()">Cancelar</button>
+            <button class="boton" type="submit" [disabled]="guardando()">
+              {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </form>
+      } @else {
+        @if (usuario.descripcion) {
+          <p class="descripcion">{{ usuario.descripcion }}</p>
+        }
+
+        <dl>
+          <div>
+            <dt>Nombre</dt>
+            <dd>{{ usuario.nombre }} {{ usuario.apellido }}</dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>{{ usuario.correo }}</dd>
+          </div>
+          <div>
+            <dt>Fecha de nacimiento</dt>
+            <!-- En UTC porque se guarda a medianoche UTC: con la hora local mostraría un día antes -->
+            <dd>{{ usuario.fechaNacimiento | date: 'dd/MM/yyyy' : 'UTC' }}</dd>
+          </div>
+          <div>
+            <dt>Perfil</dt>
+            <dd class="perfil">{{ usuario.perfil }}</dd>
+          </div>
+        </dl>
+
+        @if (exito()) {
+          <p class="aviso-exito" role="status">{{ exito() }}</p>
+        }
+
+        <div class="acciones">
+          <button class="boton boton-secundario" type="button" (click)="empezarEdicion()">Editar perfil</button>
         </div>
-        <div>
-          <dt>Correo</dt>
-          <dd>{{ usuario.correo }}</dd>
-        </div>
-        <div>
-          <dt>Fecha de nacimiento</dt>
-          <!-- En UTC porque se guarda a medianoche UTC: con la hora local mostraría un día antes -->
-          <dd>{{ usuario.fechaNacimiento | date: 'dd/MM/yyyy' : 'UTC' }}</dd>
-        </div>
-        <div>
-          <dt>Perfil</dt>
-          <dd class="perfil">{{ usuario.perfil }}</dd>
-        </div>
-      </dl>
+      }
     </div>
   </section>
 

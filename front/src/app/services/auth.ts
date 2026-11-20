@@ -75,6 +75,13 @@ export class Auth {
     }
   }
 
+  // Cuando cambian los datos del usuario (por ejemplo, al editar el perfil): se guardan para que
+  // sobrevivan a un F5 y se avisa al signal, así toda pantalla que lo use se actualiza sola
+  actualizarUsuarioActual(usuario: Usuario) {
+    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+    this.usuarioActual.set(usuario);
+  }
+
   cerrarSesion() {
     localStorage.removeItem(CLAVE_TOKEN);
     localStorage.removeItem(CLAVE_USUARIO);

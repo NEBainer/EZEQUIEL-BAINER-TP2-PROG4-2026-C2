@@ -1,11 +1,22 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards } from '@nestjs/common';
 import { UsuariosService } from './usuarios.service.js';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
+import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
+import { TokenGuard } from '../auth/token.guard.js';
+import type { RequestConUsuario } from '../auth/token.guard.js';
 
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
+
+  // PATCH /usuarios/mi-perfil: el usuario logueado edita su propio perfil.
+  // Va antes que @Patch(':id'): si no, Nest tomaría "mi-perfil" como si fuera un id.
+  @Patch('mi-perfil')
+  @UseGuards(TokenGuard)
+  editarPerfil(@Body() datos: EditarPerfilDto, @Req() req: RequestConUsuario) {
+    return this.usuariosService.editarPerfil(req.usuario.id, datos);
+  }
 
   @Post()
   create(@Body() crearUsuarioDto: CrearUsuarioDto) {
