@@ -1,9 +1,10 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { HydratedDocument, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
+import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
 import { Usuario } from './entities/usuario.entity.js';
 
 // Un usuario tal como lo devuelve Mongoose (con _id y métodos como toObject)
@@ -42,6 +43,16 @@ export class UsuariosService {
   // Para autorizar: el usuario del token, con sus datos actuales (o null si ya no existe)
   async buscarPorId(id: string) {
     return this.usuarioModel.findById(id);
+  }
+
+  // El usuario edita su propio perfil: el id llega desde el token, nunca desde el body o la URL
+  async editarPerfil(id: string, datos: EditarPerfilDto) {
+    // Sin returnDocument: 'after', Mongoose devolvería la versión anterior al cambio
+    const usuario = await this.usuarioModel.findByIdAndUpdate(id, datos, { returnDocument: 'after' });
+    if (!usuario) {
+      throw new NotFoundException('El usuario no existe');
+    }
+    return this.quitarContrasena(usuario);
   }
 
   // Para el login: busca primero por correo y, si no encuentra, por nombre de usuario.
