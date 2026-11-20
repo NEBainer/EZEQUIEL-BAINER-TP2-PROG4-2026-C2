@@ -32,3 +32,19 @@
     <router-outlet />
   </main>
 </div>
+
+<!-- Aviso de la sesión: aparece 5 minutos antes de que venza el token -->
+@if (mostrarAviso()) {
+  <app-modal
+    titulo="Tu sesión está por vencer"
+    [textoConfirmar]="extendiendo() ? 'Extendiendo…' : 'Extender sesión'"
+    textoCancelar="Ahora no"
+    (confirmar)="extenderSesion()"
+    (cancelar)="mostrarAviso.set(false)"
+  >
+    <p>Vence a las {{ venceA() | date: 'HH:mm' }}. ¿Querés seguir conectado otros 15 minutos?</p>
+    @if (errorExtender()) {
+      <p class="campo-error" role="alert">{{ errorExtender() }}</p>
+    }
+  </app-modal>
+}

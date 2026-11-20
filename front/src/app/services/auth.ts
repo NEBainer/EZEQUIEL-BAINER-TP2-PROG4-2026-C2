@@ -51,6 +51,30 @@ export class Auth {
     );
   }
 
+  // Extender la sesión: con el token vigente, el back entrega uno nuevo con otros 15 minutos
+  refrescar() {
+    return this.http
+      .post<{ token: string }>(`${this.apiUrl}/refrescar`, {})
+      .pipe(tap(({ token }) => localStorage.setItem(CLAVE_TOKEN, token)));
+  }
+
+  // Cuándo vence el token guardado, en milisegundos (o null si no hay token).
+  // Solo LEE el contenido para saber la hora; verificar si es válido es trabajo del back.
+  vencimientoToken(): number | null {
+    const token = this.obtenerToken();
+    if (!token) {
+      return null;
+    }
+    try {
+      // El token es "encabezado.contenido.firma"; el contenido está en Base64URL
+      const contenido = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const { exp } = JSON.parse(atob(contenido));
+      return exp * 1000; // JWT usa segundos; JavaScript, milisegundos
+    } catch {
+      return null;
+    }
+  }
+
   cerrarSesion() {
     localStorage.removeItem(CLAVE_TOKEN);
     localStorage.removeItem(CLAVE_USUARIO);
