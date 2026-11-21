@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { Types } from 'mongoose';
@@ -42,6 +42,12 @@ export class AuthService {
       throw new UnauthorizedException('Usuario o contraseña incorrectos');
     }
 
+    // Se chequea DESPUÉS de la contraseña: así solo el dueño de la cuenta se entera de que está deshabilitada.
+    // 403 y no 401: sabemos quién es (la contraseña es correcta), pero no tiene permitido entrar.
+    if (usuario.activo === false) {
+      throw new ForbiddenException('Tu usuario está deshabilitado. Contactá a un administrador.');
+    }
+
     const usuarioSinContrasena = this.usuariosService.quitarContrasena(usuario);
     return { usuario: usuarioSinContrasena, token: this.generarToken(usuarioSinContrasena) };
   }
@@ -49,15 +55,22 @@ export class AuthService {
   // El guard ya verificó el token. Se devuelven los datos ACTUALES del usuario (por si cambió algo).
   async autorizar(datosToken: PayloadToken) {
     const usuario = await this.usuariosService.buscarPorId(datosToken.id);
-    if (!usuario) {
+    // 401 (no 403) si ya no existe o lo deshabilitaron: el interceptor del front cierra la sesión y lleva al login
+    if (!usuario || usuario.activo === false) {
       throw new UnauthorizedException('La sesión ya no es válida');
     }
     return this.usuariosService.quitarContrasena(usuario);
   }
 
-  // El guard ya verificó que el token sigue vigente: se entrega uno nuevo con los mismos datos y 15 minutos más
-  refrescar(datosToken: PayloadToken) {
-    return { token: this.firmar(datosToken) };
+  // El guard ya verificó que el token sigue vigente. Antes de dar uno nuevo se consulta la base:
+  // si no, un usuario deshabilitado podría seguir extendiendo su sesión para siempre.
+  // El token nuevo se arma con los datos ACTUALES (por ejemplo, si le cambiaron el perfil).
+  async refrescar(datosToken: PayloadToken) {
+    const usuario = await this.usuariosService.buscarPorId(datosToken.id);
+    if (!usuario || usuario.activo === false) {
+      throw new UnauthorizedException('La sesión ya no es válida');
+    }
+    return { token: this.generarToken(usuario) };
   }
 
   private generarToken(usuario: { _id: Types.ObjectId; nombreUsuario: string; perfil: string }) {

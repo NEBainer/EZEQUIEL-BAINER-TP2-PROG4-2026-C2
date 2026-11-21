@@ -46,6 +46,28 @@ export class UsuariosService {
     return this.usuarioModel.find().select('-contrasena').sort({ nombreUsuario: 1 });
   }
 
+  // Baja lógica: el usuario no se borra, queda con activo: false y ya no puede iniciar sesión
+  async deshabilitar(id: string, idAdministrador: string) {
+    // Si el administrador se deshabilitara a sí mismo, podría quedar sin nadie que administre
+    if (id === idAdministrador) {
+      throw new BadRequestException('No podés deshabilitar tu propio usuario');
+    }
+    return this.cambiarActivo(id, false);
+  }
+
+  // Alta lógica: vuelve a poder iniciar sesión
+  async rehabilitar(id: string) {
+    return this.cambiarActivo(id, true);
+  }
+
+  private async cambiarActivo(id: string, activo: boolean) {
+    const usuario = await this.usuarioModel.findByIdAndUpdate(id, { activo }, { returnDocument: 'after' });
+    if (!usuario) {
+      throw new NotFoundException('El usuario no existe');
+    }
+    return this.quitarContrasena(usuario);
+  }
+
   // Para autorizar: el usuario del token, con sus datos actuales (o null si ya no existe)
   async buscarPorId(id: string) {
     return this.usuarioModel.findById(id);

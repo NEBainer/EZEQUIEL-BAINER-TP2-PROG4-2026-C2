@@ -57,7 +57,8 @@ export class Login {
         this.cargando.set(false);
         if (error.status === 0) {
           this.errorServidor.set('No se pudo conectar con el servidor. Probá de nuevo en unos minutos.');
-        } else if (error.status === 401) {
+        } else if (error.status === 401 || error.status === 403) {
+          // 401: usuario o contraseña incorrectos. 403: usuario deshabilitado. El back manda el mensaje.
           this.errorServidor.set(error.error.message);
         } else {
           this.errorServidor.set('Algo salió mal. Probá de nuevo.');

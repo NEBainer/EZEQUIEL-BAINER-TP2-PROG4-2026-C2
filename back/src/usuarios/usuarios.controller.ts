@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards, HttpCode } from '@nestjs/common';
 import { UsuariosService } from './usuarios.service.js';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
+import { IdUsuarioDto } from './dto/id-usuario.dto.js';
 import { TokenGuard } from '../auth/token.guard.js';
 import { AdminGuard } from '../auth/admin.guard.js';
 import type { RequestConUsuario } from '../auth/token.guard.js';
@@ -42,8 +43,19 @@ export class UsuariosController {
     return this.usuariosService.update(+id, actualizarUsuarioDto);
   }
 
+  // DELETE /usuarios/:id: baja lógica (no borra el documento, lo deja con activo: false).
+  // El id del administrador sale del token, para que no pueda deshabilitarse a sí mismo.
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.usuariosService.remove(+id);
+  @UseGuards(TokenGuard, AdminGuard)
+  deshabilitar(@Param() params: IdUsuarioDto, @Req() req: RequestConUsuario) {
+    return this.usuariosService.deshabilitar(params.id, req.usuario.id);
+  }
+
+  // POST /usuarios/:id/rehabilitar: alta lógica. 200 y no 201, porque no crea nada nuevo.
+  @Post(':id/rehabilitar')
+  @HttpCode(200)
+  @UseGuards(TokenGuard, AdminGuard)
+  rehabilitar(@Param() params: IdUsuarioDto) {
+    return this.usuariosService.rehabilitar(params.id);
   }
 }
