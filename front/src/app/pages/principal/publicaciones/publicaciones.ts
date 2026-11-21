@@ -41,6 +41,8 @@ export class Publicaciones implements OnInit, OnDestroy {
 
   totalPaginas = computed(() => Math.max(1, Math.ceil(this.total() / POR_PAGINA)));
   private usuarioId = computed(() => this.auth.usuarioActual()?._id);
+  // Solo decide si se MUESTRA el botón: quien realmente controla el permiso es el back (403)
+  private esAdministrador = computed(() => this.auth.usuarioActual()?.perfil === 'administrador');
 
   ngOnInit() {
     this.cargar();
@@ -110,6 +112,11 @@ export class Publicaciones implements OnInit, OnDestroy {
 
   esMia(publicacion: DatosPublicacion) {
     return publicacion.autor._id === this.usuarioId();
+  }
+
+  // El autor puede eliminar la suya; un administrador puede dar de baja cualquiera
+  puedeEliminar(publicacion: DatosPublicacion) {
+    return this.esMia(publicacion) || this.esAdministrador();
   }
 
   likeEnCurso(publicacion: DatosPublicacion) {

@@ -40,6 +40,8 @@ export class PublicacionDetalle implements OnInit, OnDestroy {
     return id !== undefined && (this.publicacion()?.likes.includes(id) ?? false);
   });
   esMia = computed(() => this.publicacion()?.autor._id === this.usuarioId());
+  // El autor puede eliminar la suya; un administrador puede dar de baja cualquiera (el permiso real lo controla el back)
+  puedeEliminar = computed(() => this.esMia() || this.auth.usuarioActual()?.perfil === 'administrador');
 
   ngOnInit() {
     this.cargar();

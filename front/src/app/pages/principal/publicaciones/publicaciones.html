@@ -44,7 +44,7 @@
       <app-publicacion
         [publicacion]="publicacion"
         [dioLike]="dioLike(publicacion)"
-        [puedeEliminar]="esMia(publicacion)"
+        [puedeEliminar]="puedeEliminar(publicacion)"
         [likeEnCurso]="likeEnCurso(publicacion)"
         (alternarLike)="alternarLike(publicacion)"
         (eliminar)="aEliminar.set(publicacion)"
@@ -76,6 +76,11 @@
     (confirmar)="confirmarEliminar()"
     (cancelar)="aEliminar.set(null)"
   >
-    <p>Vas a eliminar «{{ publicacion.titulo }}». Esta acción no se puede deshacer.</p>
+    @if (esMia(publicacion)) {
+      <p>Vas a eliminar «{{ publicacion.titulo }}». Esta acción no se puede deshacer.</p>
+    } @else {
+      <!-- Un administrador dando de baja la publicación de otra persona: que quede claro de quién es -->
+      <p>Vas a dar de baja «{{ publicacion.titulo }}», publicada por {{ publicacion.autor.nombreUsuario }}. También dejan de verse sus comentarios.</p>
+    }
   </app-modal>
 }
