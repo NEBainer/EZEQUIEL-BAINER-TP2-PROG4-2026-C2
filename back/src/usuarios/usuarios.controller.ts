@@ -1,6 +1,20 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards, HttpCode } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Req,
+  UseGuards,
+  HttpCode,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { UsuariosService } from './usuarios.service.js';
-import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
+import { CrearUsuarioAdminDto } from './dto/crear-usuario-admin.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
 import { IdUsuarioDto } from './dto/id-usuario.dto.js';
@@ -20,9 +34,13 @@ export class UsuariosController {
     return this.usuariosService.editarPerfil(req.usuario.id, datos);
   }
 
+  // POST /usuarios: un administrador da de alta un usuario eligiendo su perfil.
+  // Mismos datos que el registro (con foto opcional), pero responde sin token: el admin no entra como ese usuario.
   @Post()
-  create(@Body() crearUsuarioDto: CrearUsuarioDto) {
-    return this.usuariosService.create(crearUsuarioDto);
+  @UseGuards(TokenGuard, AdminGuard)
+  @UseInterceptors(FileInterceptor('imagenPerfil', { limits: { fileSize: 2 * 1024 * 1024 } }))
+  alta(@Body() datos: CrearUsuarioAdminDto, @UploadedFile() archivo?: Express.Multer.File) {
+    return this.usuariosService.registrar(datos, archivo);
   }
 
   // GET /usuarios: listado para el panel de administración.

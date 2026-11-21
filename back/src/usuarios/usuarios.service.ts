@@ -6,6 +6,7 @@ import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
 import { Usuario } from './entities/usuario.entity.js';
+import { ImagenesService } from '../imagenes/imagenes.service.js';
 
 // Un usuario tal como lo devuelve Mongoose (con _id y métodos como toObject)
 type UsuarioDocumento = HydratedDocument<Usuario>;
@@ -14,7 +15,24 @@ type UsuarioDocumento = HydratedDocument<Usuario>;
 export class UsuariosService {
   constructor(
     @InjectModel(Usuario.name) private usuarioModel: Model<Usuario>,
+    private readonly imagenesService: ImagenesService,
   ) {}
+
+  // Alta completa de un usuario: la usan el registro público y el alta desde el panel de administración.
+  // En el registro "datos" no trae perfil (queda "usuario" por defecto); en el alta del admin sí.
+  async registrar(datos: CrearUsuarioDto, archivo?: Express.Multer.File) {
+    // 1. Primero se revisa que no exista, así no se sube una imagen que no se va a usar
+    await this.verificarDisponible(datos.correo, datos.nombreUsuario);
+
+    // 2. La imagen de perfil es opcional
+    let urlImagen: string | undefined;
+    if (archivo) {
+      urlImagen = await this.imagenesService.subirImagen(archivo, 'perfiles');
+    }
+
+    // 3. Se guarda con la contraseña hasheada y se devuelve sin ella
+    return this.crear(datos, urlImagen);
+  }
 
   // Corta con 400 si el correo o el nombre de usuario ya están en uso
   async verificarDisponible(correo: string, nombreUsuario: string) {

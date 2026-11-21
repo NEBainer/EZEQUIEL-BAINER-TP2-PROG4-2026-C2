@@ -4,7 +4,6 @@ import jwt from 'jsonwebtoken';
 import { Types } from 'mongoose';
 import { IniciarSesionDto } from './dto/iniciar-sesion.dto.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
-import { ImagenesService } from '../imagenes/imagenes.service.js';
 import { CrearUsuarioDto } from '../usuarios/dto/crear-usuario.dto.js';
 import type { PayloadToken } from './token.guard.js';
 
@@ -12,21 +11,12 @@ import type { PayloadToken } from './token.guard.js';
 export class AuthService {
   constructor(
     private readonly usuariosService: UsuariosService,
-    private readonly imagenesService: ImagenesService,
   ) {}
 
+  // El alta en sí (verificar, subir la foto, hashear y guardar) la hace UsuariosService, que también la usa
+  // el panel de administración. Lo propio del registro es devolver el token para entrar directamente.
   async registro(datos: CrearUsuarioDto, archivo?: Express.Multer.File) {
-    // 1. Primero se revisa que no exista, así no se sube una imagen que no se va a usar
-    await this.usuariosService.verificarDisponible(datos.correo, datos.nombreUsuario);
-
-    // 2. La imagen de perfil es opcional
-    let urlImagen: string | undefined;
-    if (archivo) {
-      urlImagen = await this.imagenesService.subirImagen(archivo, 'perfiles');
-    }
-
-    // 3. Se guarda con la contraseña hasheada y se devuelve sin ella, junto con su token
-    const usuario = await this.usuariosService.crear(datos, urlImagen);
+    const usuario = await this.usuariosService.registrar(datos, archivo);
     return { usuario, token: this.generarToken(usuario) };
   }
 
