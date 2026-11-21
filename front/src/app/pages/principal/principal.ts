@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Logo } from '../../components/logo/logo';
@@ -26,6 +26,9 @@ export class Principal implements OnInit, OnDestroy {
   extendiendo = signal(false);
   errorExtender = signal('');
   venceA = signal<number | null>(null);
+
+  // Muestra el enlace al panel de administración. Es solo UX: el back responde 403 a quien no es administrador.
+  esAdministrador = computed(() => this.auth.usuarioActual()?.perfil === 'administrador');
 
   ngOnInit() {
     this.programarTimers();

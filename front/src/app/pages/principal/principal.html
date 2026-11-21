@@ -19,6 +19,15 @@
           <span class="aclaracion">Mi perfil</span>
         </a>
       </li>
+      <!-- Solo para administradores. Como el "modo operador" de las máquinas: el menú del dueño -->
+      @if (esAdministrador()) {
+        <li>
+          <a class="operador" routerLink="/dashboard/usuarios" routerLinkActive="activo" ariaCurrentWhenActive="page">
+            <span class="etiqueta">Operador</span>
+            <span class="aclaracion">Usuarios</span>
+          </a>
+        </li>
+      }
       <li>
         <button class="game-over" type="button" (click)="cerrarSesion()">
           <span class="etiqueta">Game over</span>

@@ -70,6 +70,10 @@
   color: var(--color-destacar);
 }
 
+.operador .etiqueta {
+  color: var(--color-texto);
+}
+
 .game-over .etiqueta {
   color: var(--color-marca);
 }

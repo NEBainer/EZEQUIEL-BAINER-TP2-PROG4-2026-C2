@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from '../../guards/admin.guard';
 
 // Pantallas que se muestran dentro de Principal (debajo de la barra de navegación)
 const principalRoutes: Routes = [
@@ -16,6 +17,13 @@ const principalRoutes: Routes = [
   {
     path: 'mi-perfil',
     loadComponent: () => import('./mi-perfil/mi-perfil').then((archivo) => archivo.MiPerfil),
+  },
+  {
+    // Solo administradores: el guard se suma al sesionGuard de la ruta padre
+    path: 'dashboard/usuarios',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./dashboard-usuarios/dashboard-usuarios').then((archivo) => archivo.DashboardUsuarios),
   },
 ];
 

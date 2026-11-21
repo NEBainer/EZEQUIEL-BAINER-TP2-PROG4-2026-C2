@@ -1,0 +1,71 @@
+<header class="encabezado">
+  <h1>Usuarios</h1>
+  @if (!cargando() && !error()) {
+    <p class="cantidad">{{ usuarios().length }} en total</p>
+  }
+</header>
+
+<!-- Resultado de la última baja o alta: role="status" lo anuncia el lector de pantalla -->
+@if (aviso()) {
+  <p class="aviso-exito" role="status">{{ aviso() }}</p>
+}
+@if (errorAccion()) {
+  <p class="aviso-error" role="alert">{{ errorAccion() }}</p>
+}
+
+@if (cargando()) {
+  <div class="estado" role="status">
+    <app-spinner [tamano]="48" />
+    <p class="parpadeo">Cargando usuarios…</p>
+  </div>
+} @else if (error()) {
+  <div class="estado">
+    <p class="aviso-error" role="alert">{{ error() }}</p>
+    <button class="boton" type="button" (click)="cargar()">Reintentar</button>
+  </div>
+} @else {
+  <ul class="lista">
+    @for (usuario of usuarios(); track usuario._id) {
+      <li class="usuario panel" [class.deshabilitado]="!usuario.activo">
+        @if (usuario.imagenPerfil; as foto) {
+          <img class="avatar" [src]="foto" alt="" width="48" height="48" />
+        } @else {
+          <span class="avatar avatar-inicial" aria-hidden="true">{{ usuario.nombreUsuario.charAt(0).toUpperCase() }}</span>
+        }
+
+        <div class="datos">
+          <p class="nombre-usuario">
+            {{ usuario.nombreUsuario }}
+            @if (esYo(usuario)) {
+              <span class="vos">(vos)</span>
+            }
+          </p>
+          <p class="detalle">{{ usuario.nombre }} {{ usuario.apellido }}</p>
+          <p class="detalle correo">{{ usuario.correo }}</p>
+          <p class="etiquetas">
+            <span class="etiqueta" [class.etiqueta-admin]="usuario.perfil === 'administrador'">{{ usuario.perfil }}</span>
+            <span class="etiqueta" [class.etiqueta-baja]="!usuario.activo">
+              {{ usuario.activo ? 'Activo' : 'Deshabilitado' }}
+            </span>
+          </p>
+        </div>
+
+        @if (!esYo(usuario)) {
+          <button
+            class="boton accion"
+            [class.boton-secundario]="usuario.activo"
+            type="button"
+            [disabled]="estaEnCurso(usuario)"
+            (click)="alternarActivo(usuario)"
+          >
+            @if (estaEnCurso(usuario)) {
+              Guardando…
+            } @else {
+              {{ usuario.activo ? 'Deshabilitar' : 'Rehabilitar' }}
+            }
+          </button>
+        }
+      </li>
+    }
+  </ul>
+}
