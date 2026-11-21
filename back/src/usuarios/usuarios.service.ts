@@ -40,6 +40,12 @@ export class UsuariosService {
     return this.quitarContrasena(usuarioGuardado);
   }
 
+  // Para el panel de administración: todos los usuarios (activos y deshabilitados), sin contraseña.
+  // select('-contrasena') le pide a Mongo que no la traiga: ni siquiera llega al servidor.
+  async listar() {
+    return this.usuarioModel.find().select('-contrasena').sort({ nombreUsuario: 1 });
+  }
+
   // Para autorizar: el usuario del token, con sus datos actuales (o null si ya no existe)
   async buscarPorId(id: string) {
     return this.usuarioModel.findById(id);

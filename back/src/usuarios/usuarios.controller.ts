@@ -4,6 +4,7 @@ import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
 import { TokenGuard } from '../auth/token.guard.js';
+import { AdminGuard } from '../auth/admin.guard.js';
 import type { RequestConUsuario } from '../auth/token.guard.js';
 
 @Controller('usuarios')
@@ -23,9 +24,12 @@ export class UsuariosController {
     return this.usuariosService.create(crearUsuarioDto);
   }
 
+  // GET /usuarios: listado para el panel de administración.
+  // Primero TokenGuard (¿quién sos? → 401), después AdminGuard (¿sos administrador? → 403).
   @Get()
-  findAll() {
-    return this.usuariosService.findAll();
+  @UseGuards(TokenGuard, AdminGuard)
+  listar() {
+    return this.usuariosService.listar();
   }
 
   @Get(':id')
