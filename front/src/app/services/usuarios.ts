@@ -20,6 +20,12 @@ export class Usuarios {
     return this.http.get<Usuario[]>(this.apiUrl);
   }
 
+  // Alta con perfil elegido. FormData porque puede llevar la foto (mismo formato que el registro, D-08).
+  // Devuelve el usuario creado, sin token: el administrador sigue con su propia sesión.
+  crear(datos: FormData) {
+    return this.http.post<Usuario>(this.apiUrl, datos);
+  }
+
   // Baja lógica: el back lo deja con activo: false y devuelve el usuario actualizado
   deshabilitar(id: string) {
     return this.http.delete<Usuario>(`${this.apiUrl}/${id}`);

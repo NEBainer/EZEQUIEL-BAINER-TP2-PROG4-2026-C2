@@ -1,10 +1,17 @@
 .encabezado {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--espacio-3);
   margin-bottom: var(--espacio-4);
+}
+
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-3);
 }
 
 h1 {
@@ -14,6 +21,31 @@ h1 {
 .cantidad {
   margin: 0;
   color: var(--color-texto-suave);
+}
+
+/* Alta: el formulario aparece entre el encabezado y la lista */
+.alta {
+  margin-bottom: var(--espacio-6);
+}
+
+.alta-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-3);
+}
+
+h2 {
+  margin: 0;
+  font-size: var(--texto-grande);
+}
+
+/* Celular: la acción principal ocupa todo el ancho, como "Publicar" en Partidas */
+@media (max-width: 767px) {
+  .nuevo {
+    width: 100%;
+  }
 }
 
 .aviso-exito {

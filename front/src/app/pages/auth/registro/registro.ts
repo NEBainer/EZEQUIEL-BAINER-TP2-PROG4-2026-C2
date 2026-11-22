@@ -1,16 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth';
-import { contrasenasCoinciden } from '../../../validadores/contrasenas-coinciden';
-import { imagenValida } from '../../../validadores/imagen-valida';
 import { Modal } from '../../../components/modal/modal';
 import { Logo } from '../../../components/logo/logo';
-import { Chispas } from '../../../directivas/chispas';
+import { FormularioUsuario } from '../../../components/formulario-usuario/formulario-usuario';
 
+// Registro público. Los campos y las validaciones están en <app-formulario-usuario> (compartido con el panel de
+// administración, D-14); esta pantalla decide qué hacer con los datos: registrarse y entrar.
 @Component({
-  imports: [Chispas, Logo, ReactiveFormsModule, RouterLink, Modal],
+  imports: [FormularioUsuario, Logo, Modal, RouterLink],
   selector: 'app-registro',
   styleUrl: './registro.css',
   templateUrl: './registro.html',
@@ -19,87 +18,19 @@ export class Registro {
   private auth = inject(Auth);
   private router = inject(Router);
 
-  // Mismas reglas que CrearUsuarioDto en el back
-  formulario = new FormGroup(
-    {
-      nombre: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
-      apellido: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
-      correo: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-      nombreUsuario: new FormControl('', {
-        nonNullable: true,
-        validators: [Validators.required, Validators.minLength(3), Validators.maxLength(20)],
-      }),
-      contrasena: new FormControl('', {
-        nonNullable: true,
-        validators: [Validators.required, Validators.minLength(8), Validators.pattern(/(?=.*[A-Z])(?=.*\d)/)],
-      }),
-      repetirContrasena: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-      fechaNacimiento: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-      descripcion: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(200)] }),
-      imagenPerfil: new FormControl<File | null>(null, { validators: [imagenValida] }),
-    },
-    // Validador de grupo: necesita ver los dos campos de contraseña a la vez
-    { validators: contrasenasCoinciden },
-  );
-
   cargando = signal(false);
   errorServidor = signal('');
   cuentaCreada = signal(false);
-
-  // El error de un campo se muestra recién cuando el usuario pasó por él
-  invalido(campo: keyof typeof this.formulario.controls) {
-    const control = this.formulario.controls[campo];
-    return control.touched && control.invalid;
-  }
-
-  // "Repetir contraseña" también es inválido cuando no coincide (ese error lo marca el validador del grupo)
-  repeticionInvalida() {
-    return (
-      this.formulario.controls.repetirContrasena.touched &&
-      (this.formulario.controls.repetirContrasena.invalid || this.formulario.hasError('contrasenasNoCoinciden'))
-    );
-  }
-
-  // El input file no se conecta solo al formulario: se toma el archivo elegido y se guarda en el control
-  cargarImagen(evento: Event) {
-    const elemento = evento.target as HTMLInputElement;
-    const archivo = elemento.files?.[0] ?? null;
-    const control = this.formulario.controls.imagenPerfil;
-
-    control.setValue(archivo);
-    control.markAsTouched();
-  }
 
   // El registro ya dejó la sesión iniciada: cerrar el modal de cualquier forma lleva a la app
   entrar() {
     this.router.navigate(['/publicaciones']);
   }
 
-  enviar() {
-    if (this.formulario.invalid) {
-      this.formulario.markAllAsTouched();
-      return;
-    }
-
+  // Llega desde el output del formulario, con los datos ya validados y armados
+  registrar(datos: FormData) {
     this.cargando.set(true);
     this.errorServidor.set('');
-
-    // FormData arma el multipart/form-data que espera el FileInterceptor del back (D-08).
-    // repetirContrasena no viaja: solo sirve para controlar en el front.
-    const valores = this.formulario.getRawValue();
-    const datos = new FormData();
-    datos.append('nombre', valores.nombre);
-    datos.append('apellido', valores.apellido);
-    datos.append('correo', valores.correo);
-    datos.append('nombreUsuario', valores.nombreUsuario);
-    datos.append('contrasena', valores.contrasena);
-    datos.append('fechaNacimiento', valores.fechaNacimiento);
-    if (valores.descripcion) {
-      datos.append('descripcion', valores.descripcion);
-    }
-    if (valores.imagenPerfil) {
-      datos.append('imagenPerfil', valores.imagenPerfil);
-    }
 
     this.auth.registro(datos).subscribe({
       next: () => {

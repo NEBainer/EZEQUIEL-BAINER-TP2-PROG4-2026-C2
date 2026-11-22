@@ -1,19 +1,6 @@
-/* Celular: una sola columna; los pares quedan uno debajo del otro */
-.par {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-4);
-}
-
-
-/* Compu: la tarjeta se ensancha y los pares van lado a lado */
+/* Compu: la tarjeta se ensancha para que los pares de campos vayan lado a lado */
 @media (min-width: 768px) {
   .pantalla-registro {
     max-width: 40rem;
-  }
-
-  .par {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
   }
 }

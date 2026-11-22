@@ -1,5 +1,7 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
+import { FormularioUsuario } from '../../../components/formulario-usuario/formulario-usuario';
 import { Spinner } from '../../../components/spinner/spinner';
 import { Usuario } from '../../../interfaces/usuario';
 import { Auth } from '../../../services/auth';
@@ -8,7 +10,7 @@ import { Usuarios } from '../../../services/usuarios';
 // Panel de administración de usuarios: listado con baja y alta lógica.
 // Solo llegan administradores (adminGuard), y el back igual lo controla con su AdminGuard (403).
 @Component({
-  imports: [Spinner],
+  imports: [FormularioUsuario, Spinner],
   selector: 'app-dashboard-usuarios',
   styleUrl: './dashboard-usuarios.css',
   templateUrl: './dashboard-usuarios.html',
@@ -26,6 +28,11 @@ export class DashboardUsuarios implements OnInit, OnDestroy {
   enCurso = signal<string[]>([]);
   aviso = signal('');
   errorAccion = signal('');
+
+  // Alta de usuarios: el formulario es el mismo del registro (D-14), con los radios de perfil
+  mostrarFormulario = signal(false);
+  creando = signal(false);
+  errorAlta = signal('');
 
   private miId = computed(() => this.auth.usuarioActual()?._id);
 
@@ -84,6 +91,45 @@ export class DashboardUsuarios implements OnInit, OnDestroy {
       error: () => {
         this.errorAccion.set(`No se pudo cambiar el estado de ${usuario.nombreUsuario}. Probá de nuevo.`);
         this.terminar(usuario._id);
+      },
+    });
+  }
+
+  abrirFormulario() {
+    this.errorAlta.set('');
+    this.aviso.set('');
+    this.mostrarFormulario.set(true);
+  }
+
+  // Al cerrar, el @if destruye el formulario: la próxima vez arranca vacío
+  cerrarFormulario() {
+    this.mostrarFormulario.set(false);
+  }
+
+  // Llega desde el output del formulario, con los datos ya validados y armados (incluido el perfil)
+  crear(datos: FormData) {
+    this.creando.set(true);
+    this.errorAlta.set('');
+
+    this.servicio.crear(datos).subscribe({
+      next: (nuevo) => {
+        // Array nuevo con el usuario sumado, ordenado igual que lo devuelve el back (por nombre de usuario)
+        this.usuarios.update((lista) =>
+          [...lista, nuevo].sort((a, b) => a.nombreUsuario.localeCompare(b.nombreUsuario)),
+        );
+        this.creando.set(false);
+        this.mostrarFormulario.set(false);
+        this.aviso.set(`Se creó el usuario ${nuevo.nombreUsuario} (${nuevo.perfil}).`);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.creando.set(false);
+        if (error.status === 400) {
+          // El back manda un texto (correo repetido) o una lista (validaciones del DTO)
+          const mensaje = error.error.message;
+          this.errorAlta.set(Array.isArray(mensaje) ? mensaje.join('. ') : mensaje);
+        } else {
+          this.errorAlta.set('No se pudo crear el usuario. Probá de nuevo.');
+        }
       },
     });
   }

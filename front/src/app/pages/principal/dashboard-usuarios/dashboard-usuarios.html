@@ -1,9 +1,33 @@
 <header class="encabezado">
-  <h1>Usuarios</h1>
-  @if (!cargando() && !error()) {
-    <p class="cantidad">{{ usuarios().length }} en total</p>
+  <div class="titulo">
+    <h1>Usuarios</h1>
+    @if (!cargando() && !error()) {
+      <p class="cantidad">{{ usuarios().length }} en total</p>
+    }
+  </div>
+  <!-- Acción principal de la pantalla: se oculta mientras el formulario está abierto -->
+  @if (!mostrarFormulario()) {
+    <button class="boton nuevo" type="button" (click)="abrirFormulario()">Nuevo usuario</button>
   }
 </header>
+
+@if (mostrarFormulario()) {
+  <section class="alta" aria-labelledby="titulo-alta">
+    <div class="alta-encabezado">
+      <h2 id="titulo-alta">Nuevo usuario</h2>
+      <button class="boton boton-secundario" type="button" (click)="cerrarFormulario()">Cancelar</button>
+    </div>
+    <!-- El mismo formulario del registro, ahora con los radios de perfil -->
+    <app-formulario-usuario
+      [conPerfil]="true"
+      textoBoton="Crear usuario"
+      textoCargando="Creando usuario…"
+      [cargando]="creando()"
+      [errorServidor]="errorAlta()"
+      (enviar)="crear($event)"
+    />
+  </section>
+}
 
 <!-- Resultado de la última baja o alta: role="status" lo anuncia el lector de pantalla -->
 @if (aviso()) {
