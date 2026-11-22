@@ -5,10 +5,12 @@ import { Comentario as DatosComentario } from '../../interfaces/comentario';
 import { Comentarios } from '../../services/comentarios';
 import { InicialPipe } from '../../pipes/inicial-pipe';
 import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
+import { AutoCrecer } from '../../directivas/auto-crecer';
+import { Enfocar } from '../../directivas/enfocar';
 
 // Un comentario. Si es propio, se puede editar en el lugar.
 @Component({
-  imports: [DatePipe, InicialPipe, ReactiveFormsModule, TiempoRelativoPipe],
+  imports: [AutoCrecer, DatePipe, Enfocar, InicialPipe, ReactiveFormsModule, TiempoRelativoPipe],
   selector: 'app-comentario',
   styleUrl: './comentario.css',
   templateUrl: './comentario.html',

@@ -17,7 +17,7 @@
     @if (editando()) {
       <div class="campo">
         <label class="sr-only" [for]="'editar-' + comentario()._id">Editar comentario</label>
-        <textarea
+        <textarea appAutoCrecer appEnfocar
           [id]="'editar-' + comentario()._id"
           [formControl]="texto"
           rows="3"

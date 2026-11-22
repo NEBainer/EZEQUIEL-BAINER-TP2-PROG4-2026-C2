@@ -87,7 +87,7 @@
 
   <div class="campo">
     <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
-    <textarea id="descripcion" formControlName="descripcion" rows="3"
+    <textarea appAutoCrecer id="descripcion" formControlName="descripcion" rows="3"
       placeholder="Fan del Metal Slug, campeón de barrio en el Street Fighter II…"
       [attr.aria-invalid]="invalido('descripcion')" aria-describedby="error-descripcion"></textarea>
     @if (invalido('descripcion')) {

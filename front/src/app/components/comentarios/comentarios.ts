@@ -6,10 +6,11 @@ import { Comentario as DatosComentario } from '../../interfaces/comentario';
 import { Auth } from '../../services/auth';
 import { Comentarios as ComentariosService } from '../../services/comentarios';
 import { Comentario } from '../comentario/comentario';
+import { AutoCrecer } from '../../directivas/auto-crecer';
 
 // Sección de comentarios de una publicación: escribir, listar de a pocos y "cargar más"
 @Component({
-  imports: [Comentario, ReactiveFormsModule],
+  imports: [AutoCrecer, Comentario, ReactiveFormsModule],
   selector: 'app-comentarios',
   styleUrl: './comentarios.css',
   templateUrl: './comentarios.html',

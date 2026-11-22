@@ -10,11 +10,13 @@ import { Auth } from '../../../services/auth';
 import { Publicaciones as PublicacionesService } from '../../../services/publicaciones';
 import { Usuarios } from '../../../services/usuarios';
 import { InicialPipe } from '../../../pipes/inicial-pipe';
+import { AutoCrecer } from '../../../directivas/auto-crecer';
+import { Enfocar } from '../../../directivas/enfocar';
 
 const CANTIDAD_ULTIMAS = 3;
 
 @Component({
-  imports: [Comentarios, DatePipe, InicialPipe, Publicacion, ReactiveFormsModule, RouterLink],
+  imports: [AutoCrecer, Comentarios, DatePipe, Enfocar, InicialPipe, Publicacion, ReactiveFormsModule, RouterLink],
   selector: 'app-mi-perfil',
   styleUrl: './mi-perfil.css',
   templateUrl: './mi-perfil.html',

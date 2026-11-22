@@ -4,10 +4,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Publicaciones } from '../../services/publicaciones';
 import { imagenValida } from '../../validadores/imagen-valida';
 import { Chispas } from '../../directivas/chispas';
+import { AutoCrecer } from '../../directivas/auto-crecer';
 
 // Formulario para publicar. Envía por su cuenta y avisa al padre cuando termina.
 @Component({
-  imports: [Chispas, ReactiveFormsModule],
+  imports: [AutoCrecer, Chispas, ReactiveFormsModule],
   selector: 'app-nueva-publicacion',
   styleUrl: './nueva-publicacion.css',
   templateUrl: './nueva-publicacion.html',

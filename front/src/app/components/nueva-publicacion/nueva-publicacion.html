@@ -12,7 +12,7 @@
 
   <div class="campo">
     <label for="mensaje">Mensaje</label>
-    <textarea id="mensaje" formControlName="mensaje" rows="4"
+    <textarea appAutoCrecer id="mensaje" formControlName="mensaje" rows="4"
       [attr.aria-invalid]="invalido('mensaje')" aria-describedby="error-mensaje"></textarea>
     @if (invalido('mensaje')) {
       <p class="campo-error" id="error-mensaje">

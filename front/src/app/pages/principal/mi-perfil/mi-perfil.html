@@ -17,6 +17,7 @@
           <div class="campo">
             <label for="editar-nombre">Nombre</label>
             <input
+              appEnfocar
               id="editar-nombre"
               type="text"
               formControlName="nombre"
@@ -50,7 +51,7 @@
 
           <div class="campo">
             <label for="editar-descripcion">Descripción <span class="opcional">(opcional)</span></label>
-            <textarea
+            <textarea appAutoCrecer
               id="editar-descripcion"
               formControlName="descripcion"
               rows="3"

@@ -4,7 +4,7 @@
   @if (conFormulario()) {
     <form class="nuevo" [formGroup]="formulario" (ngSubmit)="comentar()" novalidate>
       <label class="sr-only" [for]="'nuevo-comentario-' + publicacionId()">Escribí un comentario</label>
-      <textarea
+      <textarea appAutoCrecer
         [id]="'nuevo-comentario-' + publicacionId()"
         formControlName="mensaje"
         rows="2"

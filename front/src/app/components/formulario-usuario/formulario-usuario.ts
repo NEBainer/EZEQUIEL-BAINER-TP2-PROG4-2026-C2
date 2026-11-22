@@ -3,11 +3,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { contrasenasCoinciden } from '../../validadores/contrasenas-coinciden';
 import { imagenValida } from '../../validadores/imagen-valida';
 import { Chispas } from '../../directivas/chispas';
+import { AutoCrecer } from '../../directivas/auto-crecer';
 
 // Formulario con los datos de un usuario nuevo. Lo usan el registro y el alta del panel de administración (D-14).
 // Solo valida y arma los datos: a dónde se mandan lo decide la pantalla que lo usa (por eso emite un output).
 @Component({
-  imports: [Chispas, ReactiveFormsModule],
+  imports: [AutoCrecer, Chispas, ReactiveFormsModule],
   selector: 'app-formulario-usuario',
   styleUrl: './formulario-usuario.css',
   templateUrl: './formulario-usuario.html',
