@@ -3,7 +3,6 @@ import { InjectModel } from '@nestjs/mongoose';
 import { HydratedDocument, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto.js';
-import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto.js';
 import { EditarPerfilDto } from './dto/editar-perfil.dto.js';
 import { Usuario } from './entities/usuario.entity.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
@@ -115,25 +114,5 @@ export class UsuariosService {
   quitarContrasena(usuario: UsuarioDocumento) {
     const { contrasena, ...usuarioSinContrasena } = usuario.toObject();
     return usuarioSinContrasena;
-  }
-
-  create(crearUsuarioDto: CrearUsuarioDto) {
-    return 'This action adds a new usuario';
-  }
-
-  findAll() {
-    return `This action returns all usuarios`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} usuario`;
-  }
-
-  update(id: number, actualizarUsuarioDto: ActualizarUsuarioDto) {
-    return `This action updates a #${id} usuario`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} usuario`;
   }
 }
