@@ -8,6 +8,7 @@ import { PublicacionesModule } from './publicaciones/publicaciones.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ImagenesModule } from './imagenes/imagenes.module.js';
 import { ComentariosModule } from './comentarios/comentarios.module.js';
+import { EstadisticasModule } from './estadisticas/estadisticas.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { ComentariosModule } from './comentarios/comentarios.module.js';
     AuthModule,
     ImagenesModule,
     ComentariosModule,
+    EstadisticasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
