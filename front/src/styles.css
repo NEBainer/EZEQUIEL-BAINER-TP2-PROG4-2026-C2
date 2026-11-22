@@ -24,6 +24,14 @@
   --color-sobre-destacar: #16151a;
   --color-error: #ff9a90;
 
+  /* Gráficos de varias series (torta): más oscuros que los de la interfaz para que ninguno
+     resalte sobre los otros, y en un orden que se distingue también con daltonismo */
+  --grafico-1: #6f86e6;
+  --grafico-2: #b8891c;
+  --grafico-3: #a066c9;
+  --grafico-4: #2fa57c;
+  --grafico-5: #e0524f;
+
   /* Tipografía */
   --fuente-pixel: 'Silkscreen', monospace;
   --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;

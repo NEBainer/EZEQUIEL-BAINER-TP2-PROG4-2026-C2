@@ -1,0 +1,67 @@
+<app-pestanas-operador />
+
+<header class="encabezado">
+  <h1>Estadísticas</h1>
+  @if (lapso().desde) {
+    <p class="lapso">Del {{ lapso().desde | fechaCorta }} al {{ lapso().hasta | fechaCorta }}</p>
+  }
+</header>
+
+<!-- Acción principal: elegir el lapso y ver los gráficos -->
+<form class="filtros panel" [formGroup]="formulario" (ngSubmit)="consultar()" novalidate>
+  <div class="campo">
+    <label for="desde">Desde</label>
+    <input id="desde" type="date" formControlName="desde" [max]="hoy"
+      [attr.aria-invalid]="invalido('desde') || lapsoInvertido()" aria-describedby="error-desde error-lapso" />
+    @if (invalido('desde')) {
+      <p class="campo-error" id="error-desde">Elegí la fecha de inicio.</p>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="hasta">Hasta</label>
+    <input id="hasta" type="date" formControlName="hasta" [max]="hoy"
+      [attr.aria-invalid]="invalido('hasta') || lapsoInvertido()" aria-describedby="error-hasta error-lapso" />
+    @if (invalido('hasta')) {
+      <p class="campo-error" id="error-hasta">Elegí la fecha de fin.</p>
+    }
+  </div>
+
+  <button class="boton consultar" type="submit">Ver estadísticas</button>
+
+  @if (lapsoInvertido()) {
+    <p class="campo-error lapso-error" id="error-lapso" role="alert">La fecha "hasta" no puede ser anterior a "desde".</p>
+  }
+</form>
+
+<div class="graficos">
+  @for (seccion of secciones; track seccion.titulo) {
+    <section class="tarjeta panel">
+      <h2>{{ seccion.titulo }}</h2>
+
+      @if (seccion.estado().cargando) {
+        <div class="estado" role="status">
+          <app-spinner [tamano]="40" />
+          <p class="parpadeo">Cargando…</p>
+        </div>
+      } @else if (seccion.estado().error) {
+        <div class="estado">
+          <p class="aviso-error" role="alert">No se pudo cargar este gráfico.</p>
+          <button class="boton boton-secundario" type="button" (click)="reintentar(seccion)">Reintentar</button>
+        </div>
+      } @else if (sinDatos(seccion)) {
+        <div class="estado">
+          <p>{{ seccion.vacio }}</p>
+          <p class="ayuda">Probá con un lapso más largo.</p>
+        </div>
+      } @else {
+        <app-grafico
+          [tipo]="seccion.tipo"
+          [datos]="seccion.estado().datos"
+          [columna]="seccion.columna"
+          [descripcion]="seccion.titulo + ' del ' + (lapso().desde | fechaCorta) + ' al ' + (lapso().hasta | fechaCorta)"
+        />
+      }
+    </section>
+  }
+</div>

@@ -22,9 +22,9 @@
       <!-- Solo para administradores. Como el "modo operador" de las máquinas: el menú del dueño -->
       @if (esAdministrador()) {
         <li>
-          <a class="operador" routerLink="/dashboard/usuarios" routerLinkActive="activo" ariaCurrentWhenActive="page">
+          <a class="operador" routerLink="/dashboard" routerLinkActive="activo" ariaCurrentWhenActive="page">
             <span class="etiqueta">Operador</span>
-            <span class="aclaracion">Usuarios</span>
+            <span class="aclaracion">Panel de admin</span>
           </a>
         </li>
       }

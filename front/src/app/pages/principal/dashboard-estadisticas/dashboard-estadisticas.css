@@ -1,0 +1,86 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-4);
+}
+
+h1 {
+  margin: 0;
+}
+
+.lapso {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+/* Celular: fechas una debajo de la otra y el botón a lo ancho */
+.filtros {
+  display: grid;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-6);
+  padding: var(--espacio-4);
+}
+
+.filtros .campo {
+  margin: 0;
+}
+
+.consultar {
+  width: 100%;
+}
+
+.lapso-error {
+  margin: 0;
+}
+
+.graficos {
+  display: grid;
+  gap: var(--espacio-6);
+}
+
+.tarjeta {
+  min-width: 0;
+  padding: var(--espacio-4);
+}
+
+h2 {
+  margin: 0 0 var(--espacio-4);
+  font-size: var(--texto-grande);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+  min-height: 16rem;
+  text-align: center;
+}
+
+.estado p {
+  margin: 0;
+}
+
+.ayuda {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+/* Compu: fechas y botón en una fila; barras y línea a lo ancho, la torta con su propio ancho */
+@media (min-width: 768px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .consultar {
+    width: auto;
+  }
+
+  .lapso-error {
+    grid-column: 1 / -1;
+  }
+}

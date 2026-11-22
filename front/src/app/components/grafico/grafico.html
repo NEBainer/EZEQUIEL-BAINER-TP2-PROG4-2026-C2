@@ -1,0 +1,25 @@
+<!-- El contenedor le da el alto: chart.js ocupa todo su lugar -->
+<div class="lienzo" [class.torta]="tipo() === 'doughnut'">
+  <canvas role="img" [attr.aria-label]="descripcion()"></canvas>
+</div>
+
+<!-- Los mismos números en una tabla, para leerlos exactos o con lector de pantalla -->
+<details class="tabla">
+  <summary>Ver los datos</summary>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ columna() }}</th>
+        <th scope="col">Cantidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (dato of datos(); track $index) {
+        <tr>
+          <td>{{ tipo() === 'line' ? (dato.etiqueta | fechaCorta) : dato.etiqueta }}</td>
+          <td>{{ dato.cantidad }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>

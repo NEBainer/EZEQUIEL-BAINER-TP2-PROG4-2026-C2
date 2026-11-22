@@ -2,6 +2,7 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { FormularioUsuario } from '../../../components/formulario-usuario/formulario-usuario';
+import { PestanasOperador } from '../../../components/pestanas-operador/pestanas-operador';
 import { Spinner } from '../../../components/spinner/spinner';
 import { Usuario } from '../../../interfaces/usuario';
 import { Auth } from '../../../services/auth';
@@ -10,7 +11,7 @@ import { Usuarios } from '../../../services/usuarios';
 // Panel de administración de usuarios: listado con baja y alta lógica.
 // Solo llegan administradores (adminGuard), y el back igual lo controla con su AdminGuard (403).
 @Component({
-  imports: [FormularioUsuario, Spinner],
+  imports: [FormularioUsuario, PestanasOperador, Spinner],
   selector: 'app-dashboard-usuarios',
   styleUrl: './dashboard-usuarios.css',
   templateUrl: './dashboard-usuarios.html',

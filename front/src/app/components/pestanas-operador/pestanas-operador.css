@@ -1,0 +1,37 @@
+.pestanas {
+  display: flex;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-4);
+  border-bottom: var(--borde-grosor) solid var(--color-borde-suave);
+}
+
+/* Celular: las dos pestañas se reparten el ancho, cada una cómoda para el pulgar */
+a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--espacio-4);
+  margin-bottom: calc(var(--borde-grosor) * -1);
+  border-bottom: var(--borde-grosor) solid transparent;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-texto);
+}
+
+a.activa {
+  border-bottom-color: var(--color-destacar);
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+/* Compu: las pestañas toman solo el ancho de su texto */
+@media (min-width: 768px) {
+  a {
+    flex: none;
+  }
+}

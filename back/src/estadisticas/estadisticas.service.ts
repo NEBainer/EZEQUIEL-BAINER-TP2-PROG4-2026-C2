@@ -72,7 +72,7 @@ export class EstadisticasService {
     return dias;
   }
 
-  // Las 10 publicaciones activas con más comentarios en el lapso (más porciones no se leen en la torta)
+  // Las 5 publicaciones activas con más comentarios en el lapso (más porciones no se leen en la torta)
   async comentariosPorPublicacion(lapso: LapsoDto): Promise<Dato[]> {
     const { inicio, fin } = this.convertirLapso(lapso);
 
@@ -84,7 +84,7 @@ export class EstadisticasService {
       { $match: { 'publicacion.activa': true } },
       { $project: { _id: 0, etiqueta: { $first: '$publicacion.titulo' }, cantidad: 1 } },
       { $sort: { cantidad: -1, etiqueta: 1 } },
-      { $limit: 10 },
+      { $limit: 5 },
     ]);
   }
 

@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+/* position: relative es lo que pide chart.js para adaptarse al tamaño del contenedor */
+.lienzo {
+  position: relative;
+  height: 16rem;
+}
+
+/* La torta es redonda: con un ancho máximo no queda gigante en la compu */
+.lienzo.torta {
+  height: 20rem;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.tabla {
+  margin-top: var(--espacio-3);
+}
+
+.tabla summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--color-accion);
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-chico);
+}
+
+th,
+td {
+  padding: var(--espacio-2);
+  border-bottom: var(--borde-grosor) solid var(--color-borde-suave);
+  text-align: left;
+}
+
+/* Los números alineados a la derecha se comparan más fácil */
+th:last-child,
+td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
