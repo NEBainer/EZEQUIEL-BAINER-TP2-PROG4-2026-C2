@@ -56,7 +56,7 @@
         @if (usuario.imagenPerfil; as foto) {
           <img class="avatar" [src]="foto" alt="" width="48" height="48" />
         } @else {
-          <span class="avatar avatar-inicial" aria-hidden="true">{{ usuario.nombreUsuario.charAt(0).toUpperCase() }}</span>
+          <span class="avatar avatar-inicial" aria-hidden="true">{{ usuario.nombreUsuario | inicial }}</span>
         }
 
         <div class="datos">

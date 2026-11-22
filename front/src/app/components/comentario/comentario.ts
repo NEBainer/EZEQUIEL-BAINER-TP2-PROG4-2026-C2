@@ -1,12 +1,14 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Comentario as DatosComentario } from '../../interfaces/comentario';
 import { Comentarios } from '../../services/comentarios';
+import { InicialPipe } from '../../pipes/inicial-pipe';
+import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
 
 // Un comentario. Si es propio, se puede editar en el lugar.
 @Component({
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [DatePipe, InicialPipe, ReactiveFormsModule, TiempoRelativoPipe],
   selector: 'app-comentario',
   styleUrl: './comentario.css',
   templateUrl: './comentario.html',
@@ -20,7 +22,6 @@ export class Comentario {
   // Avisa el comentario ya editado, para que la sección lo reemplace en su lista
   editado = output<DatosComentario>();
 
-  inicial = computed(() => this.comentario().autor.nombreUsuario.charAt(0).toUpperCase());
 
   editando = signal(false);
   guardando = signal(false);

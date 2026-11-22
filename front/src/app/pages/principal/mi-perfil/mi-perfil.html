@@ -5,7 +5,7 @@
     @if (usuario.imagenPerfil; as foto) {
       <img class="foto" [src]="foto" [alt]="'Foto de perfil de ' + usuario.nombreUsuario" />
     } @else {
-      <span class="foto foto-inicial" aria-hidden="true">{{ inicial() }}</span>
+      <span class="foto foto-inicial" aria-hidden="true">{{ usuario.nombreUsuario | inicial }}</span>
     }
 
     <div class="datos">

@@ -1,13 +1,15 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Publicacion as DatosPublicacion } from '../../interfaces/publicacion';
 import { Sonidos } from '../../services/sonidos';
 import { Corazon } from '../corazon/corazon';
+import { InicialPipe } from '../../pipes/inicial-pipe';
+import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
 
 // Cada publicación es un componente. Muestra y avisa: la página decide qué hacer.
 @Component({
-  imports: [Corazon, DatePipe, RouterLink],
+  imports: [Corazon, DatePipe, InicialPipe, RouterLink, TiempoRelativoPipe],
   selector: 'app-publicacion',
   styleUrl: './publicacion.css',
   templateUrl: './publicacion.html',
@@ -26,8 +28,6 @@ export class Publicacion {
   alternarLike = output<void>();
   eliminar = output<void>();
 
-  // Se muestra en lugar de la foto si el autor no tiene imagen de perfil
-  inicial = computed(() => this.publicacion().autor.nombreUsuario.charAt(0).toUpperCase());
 
   // Corazones "+1" que están subiendo; cada uno se saca cuando termina su animación
   corazonesExtra = signal<number[]>([]);

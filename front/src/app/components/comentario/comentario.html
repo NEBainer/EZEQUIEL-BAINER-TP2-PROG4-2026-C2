@@ -2,13 +2,13 @@
   @if (comentario().autor.imagenPerfil; as foto) {
     <img class="avatar" [src]="foto" alt="" width="36" height="36" />
   } @else {
-    <span class="avatar avatar-inicial" aria-hidden="true">{{ inicial() }}</span>
+    <span class="avatar avatar-inicial" aria-hidden="true">{{ comentario().autor.nombreUsuario | inicial }}</span>
   }
 
   <div class="cuerpo">
     <header>
       <span class="nombre">{{ comentario().autor.nombreUsuario }}</span>
-      <time class="fecha" [attr.datetime]="comentario().fecha">{{ comentario().fecha | date: 'dd/MM/yyyy HH:mm' }}</time>
+      <time class="fecha" [attr.datetime]="comentario().fecha" [title]="comentario().fecha | date: 'dd/MM/yyyy HH:mm'">{{ comentario().fecha | tiempoRelativo }}</time>
       @if (comentario().modificado) {
         <span class="editado">(editado)</span>
       }

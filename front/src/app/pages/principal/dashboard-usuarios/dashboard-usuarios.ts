@@ -7,11 +7,12 @@ import { Spinner } from '../../../components/spinner/spinner';
 import { Usuario } from '../../../interfaces/usuario';
 import { Auth } from '../../../services/auth';
 import { Usuarios } from '../../../services/usuarios';
+import { InicialPipe } from '../../../pipes/inicial-pipe';
 
 // Panel de administración de usuarios: listado con baja y alta lógica.
 // Solo llegan administradores (adminGuard), y el back igual lo controla con su AdminGuard (403).
 @Component({
-  imports: [FormularioUsuario, PestanasOperador, Spinner],
+  imports: [FormularioUsuario, InicialPipe, PestanasOperador, Spinner],
   selector: 'app-dashboard-usuarios',
   styleUrl: './dashboard-usuarios.css',
   templateUrl: './dashboard-usuarios.html',

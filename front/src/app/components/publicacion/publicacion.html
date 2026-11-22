@@ -3,12 +3,13 @@
     @if (publicacion().autor.imagenPerfil; as foto) {
       <img class="avatar" [src]="foto" alt="" width="44" height="44" />
     } @else {
-      <span class="avatar avatar-inicial" aria-hidden="true">{{ inicial() }}</span>
+      <span class="avatar avatar-inicial" aria-hidden="true">{{ publicacion().autor.nombreUsuario | inicial }}</span>
     }
     <div>
       <p class="nombre">{{ publicacion().autor.nombreUsuario }}</p>
-      <time class="fecha" [attr.datetime]="publicacion().fecha">
-        {{ publicacion().fecha | date: 'dd/MM/yyyy HH:mm' }}
+      <!-- Se lee el tiempo relativo; la fecha exacta queda en el title (al pasar el mouse) y en datetime -->
+      <time class="fecha" [attr.datetime]="publicacion().fecha" [title]="publicacion().fecha | date: 'dd/MM/yyyy HH:mm'">
+        {{ publicacion().fecha | tiempoRelativo }}
       </time>
     </div>
   </header>

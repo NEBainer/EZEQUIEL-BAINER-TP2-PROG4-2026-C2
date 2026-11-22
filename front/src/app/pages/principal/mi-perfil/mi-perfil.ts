@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -9,11 +9,12 @@ import { Publicacion as DatosPublicacion } from '../../../interfaces/publicacion
 import { Auth } from '../../../services/auth';
 import { Publicaciones as PublicacionesService } from '../../../services/publicaciones';
 import { Usuarios } from '../../../services/usuarios';
+import { InicialPipe } from '../../../pipes/inicial-pipe';
 
 const CANTIDAD_ULTIMAS = 3;
 
 @Component({
-  imports: [Comentarios, DatePipe, Publicacion, ReactiveFormsModule, RouterLink],
+  imports: [Comentarios, DatePipe, InicialPipe, Publicacion, ReactiveFormsModule, RouterLink],
   selector: 'app-mi-perfil',
   styleUrl: './mi-perfil.css',
   templateUrl: './mi-perfil.html',
@@ -27,7 +28,6 @@ export class MiPerfil implements OnInit, OnDestroy {
 
   // Los datos del usuario ya llegaron con el login: no hace falta volver a pedirlos
   usuario = this.auth.usuarioActual;
-  inicial = computed(() => this.usuario()?.nombreUsuario.charAt(0).toUpperCase() ?? '');
 
   publicaciones = signal<DatosPublicacion[]>([]);
   cargando = signal(true);
